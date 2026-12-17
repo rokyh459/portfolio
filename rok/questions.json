@@ -1,0 +1,42 @@
+[
+  [
+    "What types of projects do you take on?",
+    "I build Laravel applications, SaaS dashboards, online learning platforms, streaming products and internal tools. I also work on existing PHP applications.",
+    "Services"
+  ],
+  [
+    "Can you improve an existing application?",
+    "Yes. Send the framework version, the problem you’re seeing and a description of the outcome you want. I can start with a review and outline the fixes in priority order.",
+    "Services"
+  ],
+  [
+    "How much will my project cost?",
+    "Pricing depends on the workflows, integrations and design work involved. Include your budget range and must-have features in the form so I can suggest a realistic first release.",
+    "Pricing & timing"
+  ],
+  [
+    "How long does development take?",
+    "I estimate milestones after reviewing the scope, dependencies and review schedule. If you have a fixed launch date, mention it in your brief.",
+    "Pricing & timing"
+  ],
+  [
+    "Can we work together remotely?",
+    "Yes. I’m based in Dhaka, Bangladesh (UTC+6). We can agree on a meeting window and use written updates between reviews.",
+    "Collaboration"
+  ],
+  [
+    "Can you connect third-party services?",
+    "Yes. Share the names of your payment, email or other providers. I’ll review their API requirements before estimating integration work. Please leave passwords and private keys out of the form.",
+    "Services"
+  ],
+  [
+    "What happens at handover?",
+    "We agree on the deliverables before work starts. A handover can include the code, deployment instructions and a walkthrough of the admin tools.",
+    "Collaboration"
+  ],
+  [
+    "Do you provide support after launch?",
+    "Yes. We can plan maintenance separately, including bug fixes, performance checks and improvements as your product grows.",
+    "Support"
+  ]
+]

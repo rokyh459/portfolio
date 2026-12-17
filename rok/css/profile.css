@@ -1,0 +1,88 @@
+/* About */
+.skill-set,.review-controls,.contact-social,.contact-social a,.skill-set span,.degree{
+  display:flex;align-items:center;gap:9px
+}
+.skill-set{margin-top:24px;flex-wrap:wrap}
+.skill-set span{
+  padding:8px 13px;border-radius:11px;background:var(--panel);border:1px solid var(--line);
+  font-size:14px;font-weight:500;transition:transform .25s,border-color .25s
+}
+.skill-set span:hover,.focus-grid article:hover{transform:translateY(-4px);border-color:var(--accent)}
+.skill-set svg{width:17px;height:17px;color:var(--accent)}
+.skill-set span:nth-child(1) svg{color:#fc655b}
+.skill-set span:nth-child(2) svg{color:#eb9669}
+.skill-set span:nth-child(3) svg{color:var(--ink)}
+.skill-set span:nth-child(4) svg{color:#4198fa}
+.skill-set span:nth-child(5) svg{color:#62b970}
+.identity .link{margin-top:25px}
+.expertise{margin-top:96px}
+.inner .expertise h2{margin:16px 0 36px}
+.focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.focus-grid article{
+  background:radial-gradient(ellipse at top right,#5577f225,transparent 62%),var(--panel);
+  border:1px solid var(--line);border-radius:22px;padding:32px;transition:.28s
+}
+.focus-grid svg,.contact-info svg{
+  width:46px;height:46px;border-radius:14px;padding:11px;
+  color:var(--accent);background:#829aff17;border:1px solid #829aff30
+}
+.focus-grid h3{font-size:26px;margin:22px 0 14px}
+.education{align-items:start;grid-template-columns:1.2fr 1fr}
+.education .degree{
+  display:inline-flex;vertical-align:middle;margin-left:16px;padding:5px 11px;
+  font-size:11px;letter-spacing:.09em;border-radius:20px;color:var(--accent);background:#7997ff1c
+}
+.education .degree svg{width:15px;height:15px}
+.about .career>div:first-child{position:sticky;top:126px}
+.in-view :is(.photo,.identity,.focus-grid article,.benefits div),.career article.in-view,.education.in-view,.reviews.in-view{
+  animation:profile-rise .62s cubic-bezier(.2,.7,.3,1) backwards
+}
+.in-view .identity,.in-view .focus-grid article:nth-child(2){animation-delay:.1s}
+.in-view .focus-grid article:nth-child(3){animation-delay:.2s}
+.profile.in-view .photo:before{animation:unfold .9s ease-out}
+.profile.in-view .skill-set svg{animation:pop .6s .35s backwards}
+@keyframes profile-rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes unfold{from{transform:rotate(0)}}
+@keyframes pop{from{opacity:0;transform:scale(.45) rotate(-20deg)}}
+
+/* Client voices */
+.reviews{display:grid;grid-template-columns:2fr 3fr;gap:5%;align-items:center}
+.reviews-title h2{margin:18px 0}
+.review-controls{margin-top:32px;gap:18px}
+.review-controls span{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.reviews-stage{
+  isolation:isolate;position:relative;overflow:hidden;border-radius:28px;
+  background:radial-gradient(ellipse at bottom right,#523875 0,transparent 65%),
+    linear-gradient(133deg,#192c5e,#101525 60%);
+  color:white;border:1px solid #809cff55;box-shadow:inset 0 1px 0 #fff2
+}
+.reviews-stage .waves{position:absolute;bottom:-20px;left:0;width:100%;height:45%;z-index:-1;fill:none;stroke:#a2a1ff44;stroke-width:1}
+.reviews-stage figure{margin:0;padding:clamp(28px,3.6vw,58px);animation:profile-rise .38s ease-out}
+.reviews-stage figure>span{display:block;height:52px;font:100px/1 Georgia,serif;color:#b4c4ff}
+.reviews-stage blockquote{font:500 clamp(22px,1.85vw,30px)/1.45 'DM Sans',sans-serif;letter-spacing:-.035em;margin:12px 0 34px;transform:none}
+.reviews-stage figcaption{font-size:14px;font-weight:600;color:#e5eaff;display:flex;gap:12px;align-items:center}
+.reviews-stage figcaption:before{content:'';width:26px;height:2px;background:#a9bbff}
+
+/* Contact */
+.contact-info{display:grid;gap:22px;font-style:normal;margin:34px 0 28px}
+.contact-info>div{display:flex;gap:16px;align-items:center;overflow-wrap:anywhere}
+.contact-info small{display:block;font-size:11px;margin-bottom:3px}
+.contact-social{flex-wrap:wrap;gap:12px 22px}
+.contact-social a{font-size:14px;gap:5px;color:var(--accent)}
+.contact-social svg{width:15px}
+.contact-social a:hover{color:var(--ink)}
+form :is(input,textarea)::placeholder,form select:invalid{color:var(--muted);opacity:.88}
+form option{color:var(--ink);background:var(--bg)}
+form :is(input,textarea,select):focus{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:960px){
+  .focus-grid article{padding:22px}
+  .reviews{grid-template-columns:1fr 1.45fr;gap:24px}
+}
+@media(max-width:760px){
+  .reviews,.focus-grid,.education{grid-template-columns:1fr}
+  .review-controls{margin-top:20px}
+  .about .career>div:first-child{position:static}
+  .expertise{margin-top:62px}
+  .skill-set span{padding:7px 10px;font-size:13px}
+  .contact-info>div{font-size:14px;gap:12px}
+}

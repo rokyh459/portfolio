@@ -1,0 +1,101 @@
+{
+  "services": [
+    [
+      "layers",
+      "Full Stack Web Development",
+      "Build a product from interface to infrastructure.",
+      "Responsive UI,Server logic"
+    ],
+    [
+      "blocks",
+      "Custom Web Applications",
+      "Replace repetitive manual work with tailored tools.",
+      "Workflow automation,Internal portals"
+    ],
+    [
+      "cloud",
+      "SaaS Platforms",
+      "Bring a subscription product to market.",
+      "Tenant isolation,Billing integration"
+    ],
+    [
+      "shopping-bag",
+      "E-commerce Development",
+      "Guide shoppers from discovery to checkout.",
+      "Product catalogs,Payment integration"
+    ],
+    [
+      "plug",
+      "API Development & Integration",
+      "Connect products and keep data in sync.",
+      "REST endpoints,Webhooks"
+    ],
+    [
+      "database",
+      "Database Design & Optimization",
+      "Keep queries fast as records grow.",
+      "Schema design,Index tuning"
+    ],
+    [
+      "chart-column",
+      "Admin Dashboards",
+      "Give teams a clear view of daily operations.",
+      "Reporting,Access controls"
+    ],
+    [
+      "wrench",
+      "Maintenance & Optimization",
+      "Keep live websites fast and dependable.",
+      "Performance audits,Bug fixes"
+    ]
+  ],
+  "steps": [
+    "Discovery & Planning",
+    "UI/UX Design",
+    "Development",
+    "Testing & Quality Assurance",
+    "Deployment",
+    "Maintenance & Support"
+  ],
+  "stack": {
+    "Frontend": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Tailwind CSS"
+    ],
+    "Backend": [
+      "Node.js",
+      "Rust",
+      "Express.js",
+      "PHP",
+      "Laravel"
+    ],
+    "Database": [
+      "MySQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Redis"
+    ],
+    "Tools & DevOps": [
+      "Git",
+      "GitHub",
+      "Docker",
+      "Linux",
+      "REST APIs"
+    ]
+  },
+  "benefits": [
+    "Custom-Built Solutions",
+    "Clean & Maintainable Code",
+    "Responsive Design",
+    "Performance Optimization",
+    "Secure Development Practices",
+    "Scalable Architecture",
+    "Reliable Communication",
+    "On-Time Delivery"
+  ]
+}

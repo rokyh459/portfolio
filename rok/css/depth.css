@@ -1,0 +1,67 @@
+@media(min-width:931px) and (max-width:1140px){nav{gap:15px}nav a{font-size:13px}}
+.hero:before{display:none}
+.sky{position:absolute;inset:0;pointer-events:none;z-index:-2;background:url(../assets/sky.jpg) center/100% 100% no-repeat}
+.sky canvas{width:100%;height:100%;display:block}
+#motion{position:absolute;bottom:22px;right:0;background:#080e2266;color:white}
+#motion svg{width:16px}
+#motion[aria-pressed=true] svg{display:none}
+#motion[aria-pressed=true]:before{content:'▶'}
+.paused .scroll svg{animation:none}
+.preview,.headshot,.stack article,.quotes figure,.shot{transition:transform .32s ease-out;transform:perspective(1050px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}
+.preview span{transform:translateZ(22px)}
+.headshot{width:100%;max-width:520px;height:auto;border-radius:24px;align-self:center}
+.bio h2,.contact-grid h2,.inner .demo h2{margin:16px 0 22px}
+.bio .link{margin-top:26px}
+.index main>.section+.section{border-top:1px solid var(--line)}
+.quotes figure,.demo{margin:0;padding:clamp(24px,3.3vw,56px);border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at 100% 0,#7083ff1f,transparent 60%),var(--panel)}
+blockquote{font-size:clamp(21px,1.9vw,29px);line-height:1.42;letter-spacing:-.03em;margin:24px 0 0;transform:translateZ(20px)}
+.heading p{margin-top:18px}
+.question{border-top:1px solid var(--line)}
+.question summary{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0;padding:24px 0;color:var(--ink);font-size:clamp(18px,1.6vw,24px);letter-spacing:-.025em;list-style:none}
+.question summary::-webkit-details-marker{display:none}
+.question summary:before{display:none}
+.question summary:after{content:'+';color:var(--accent);font-size:26px;transition:.3s}
+.question[open] summary:after{content:'−'}
+.question p{max-width:720px;padding-bottom:26px}
+.question summary:hover{color:var(--accent)}
+.demo{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;align-items:center}
+.demo .question summary{font-size:19px}
+.demo .question:first-child{border-top:0}
+#advance{margin-top:20px}
+.demo h2{font-size:clamp(32px,3.8vw,56px)}
+.project .lead{margin-bottom:28px;max-width:660px}
+.project .lead+.link{background:var(--ink);color:var(--bg);padding:13px 25px;border-radius:32px}
+.work article>.link{float:right;margin-top:-29px;font-size:14px}
+@media(max-width:1060px){.sky{background-size:cover;background-position:65% center}}
+@media(max-width:760px){
+.sky{height:49%;top:auto;background-position:79% center}
+.demo{grid-template-columns:1fr;gap:24px}
+.heading{flex-wrap:wrap}
+.bio{gap:28px}
+#motion{bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){#motion{display:none}}
+
+/* Daylight shares the night landscape's framing and lake coordinates. */
+#theme .lucide-moon,.light #theme .lucide-sun{display:none}
+.light #theme .lucide-moon{display:inline-block}
+.light .index header:not(.solid),.light .hero{
+  --ink:#102344;--bg:#f7fbff;--muted:#29405e;--accent:#365eac;--line:#18305840;color:var(--ink)
+}
+.light .index header:not(.solid) img{filter:brightness(0)}
+.light .hero{background:#e8f5ff}
+.light .sky{background-image:url(../assets/day.jpg)}
+.light .hero:after{
+  background:linear-gradient(90deg,#eef8ffff 0%,#edf7ffed 26%,#eff9ffb8 42%,transparent 65%),
+    linear-gradient(#e5f4ffb0,transparent 23%,transparent 83%,#f6f7fc)
+}
+.light .hero em{background-image:linear-gradient(105deg,#135698,#444bab 75%,#6b48b1)}
+.light .hero .eyebrow{color:#264872}
+.light .hero .eyebrow b{background:#008c68;box-shadow:0 0 0 5px #008c6819}
+.light .hero .outline{background:#ffffff80}
+.light .hero .outline:hover{background:var(--accent)}
+.light .hero #motion{color:#102344;background:#ffffffd9}
+@media(max-width:760px){
+  .light .hero:after{background:linear-gradient(#edf7ff 52%,#edf7ffce 59%,transparent 68%,transparent 89%,#f6f7fc)}
+  .light .hero .scroll{color:#102344;background:#fff9;padding:4px 9px;border-radius:20px}
+}

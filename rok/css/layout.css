@@ -1,0 +1,118 @@
+/* Education and frequently asked questions */
+.education{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.education>div+div{border-left:1px solid var(--line);padding-left:30px}
+.contact-faq,.faq-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr);gap:7%;align-items:start}
+.contact-faq{border-top:1px solid var(--line);margin-top:90px;padding-top:72px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+.contact-faq h2{margin:18px 0 26px}
+.faq main{background:radial-gradient(ellipse 70% 480px at 50% 0,#4659ed30,transparent)}
+.faq-hero{position:relative;text-align:center;isolation:isolate;margin-bottom:74px}
+.signal{position:absolute;width:100%;height:100%;inset:0;z-index:-1;stroke:#738bff55;stroke-width:1;fill:none;mask-image:linear-gradient(90deg,transparent,#000 7%,transparent 36%,transparent 64%,#000 93%,transparent)}
+.faq-hero .kicker{justify-content:center}
+.faq-hero .kicker:after{content:'';width:30px;height:1px;background:currentColor}
+.faq-hero h1{margin:20px 0 32px}
+.faq-search{display:flex;align-items:center;gap:14px;max-width:600px;margin:auto;padding:0 20px;border:1px solid #859dff70;box-shadow:0 12px 55px #4254ed18;background:var(--panel);border-radius:20px;color:var(--accent)}
+.faq-search:focus-within{outline:2px solid var(--accent)}
+.faq-search input{outline:none;margin:0;padding:20px 0;border:0;background:none;color:var(--ink);min-width:0}
+.faq-search input::placeholder{color:var(--muted)}
+.faq-sidebar{position:sticky;top:115px}
+#topics{display:grid;gap:6px}
+#topics button{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:15px;color:var(--muted);border-radius:13px;border:1px solid transparent}
+#topics button[aria-pressed=true],#topics button:hover{background:#7c94ff18;border-color:#839cff44;color:var(--accent)}
+.faq-invite{margin-top:26px;padding:25px;background:radial-gradient(ellipse at 100% 0,#7063ff30,transparent 80%),var(--panel);border:1px solid var(--line);border-radius:20px}
+.faq-invite>svg{width:26px;height:26px;color:var(--accent)}
+.faq-invite h3,#empty h3{font-size:25px;margin:14px 0 9px}
+.faq-invite .link,#empty button{margin-top:18px}
+#faq-tools{margin-bottom:20px;min-height:38px}
+#faq-tools button{color:var(--accent);font-size:14px;padding:8px 0}
+.answers .question{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;padding:0 clamp(16px,2vw,30px);transition:border-color .3s}
+.answers summary{font-size:clamp(17px,1.45vw,22px);line-height:1.35;padding:20px 0}
+.answers summary:after{display:grid;place-items:center;border-radius:50%;width:34px;height:34px;flex:none;font-size:23px;background:#819aff16}
+.answers .question[open],.answers .question:hover{border-color:#849aff66}
+.answers .question[open] summary{color:var(--accent)}
+.answers .question[open] p{animation:arrive .3s both}
+#empty{padding:32px;background:var(--panel);border-radius:20px}
+
+/* Shared footer */
+.site-footer{background:radial-gradient(ellipse 62% 60% at 52% 105%,#556fff35,transparent),linear-gradient(transparent,#647bff09);padding:clamp(48px,6vw,100px) 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:4%}
+.footer-intro p{margin:18px 0;max-width:310px}
+.footer-intro .link{overflow-wrap:anywhere;max-width:100%}
+.footer-grid small{display:block;color:var(--accent);margin:10px 0 14px}
+.footer-grid a:not(.link,.brand,.btn){display:flex;align-items:center;gap:6px;color:var(--muted);width:fit-content;font-size:15px;padding:5px 0}
+.footer-grid a:not(.link,.brand,.btn):hover{color:var(--ink);transform:translateX(3px)}
+.footer-grid a:not(.btn) svg{width:15px}
+.footer-action{justify-self:end}
+.footer-action h2{font-size:clamp(36px,3.7vw,60px)}
+.footer-action .btn{width:fit-content;margin-top:24px}
+.footer-mark{font-weight:800;letter-spacing:-.078em;font-size:min(21vw,310px);line-height:1.16;text-align:center;background:linear-gradient(178deg,#889fff60,#6278de08 84%);background-clip:text;color:transparent;user-select:none;margin:32px 0 12px}
+.footer-end{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+.footer-end a{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--ink);min-height:44px}
+.footer-end a:hover{color:var(--accent)}
+
+/* Reflow and compact landscape navigation */
+:where(.grid,.profile,.contact-grid,.footer-grid,.service,.row,.reviews)>*{min-width:0}
+:where(h1,h2,h3,p,dd,.tags span,blockquote){overflow-wrap:anywhere}
+form :is(select,input,textarea){min-width:0;max-width:100%}
+@media(min-width:1750px){
+.wrap{width:min(80%,1510px)}
+.hero .wrap{min-height:min(49vw,1000px)}
+.sky{max-width:2100px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.footer-mark{font-size:min(19vw,350px)}
+}
+@media(max-width:1060px){
+.footer-grid{grid-template-columns:1.5fr 1fr 1fr;gap:32px}
+.footer-action{grid-column:1/-1;justify-self:stretch;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:26px}
+.footer-action .btn{margin:0}
+.education{gap:20px;padding:24px}
+.education>div+div{padding-left:20px}
+.education h3{font-size:21px}
+.faq-layout{gap:4%}
+}
+@media(max-width:930px){
+nav.open{max-height:calc(100dvh - 74px);overflow:auto;gap:0;padding:10px 5% 20px}
+nav.open a{display:flex;align-items:center;min-height:46px}
+#menu,#theme{height:42px;width:40px}
+.faq-layout,.contact-faq{grid-template-columns:minmax(0,1fr);gap:26px}
+.faq-sidebar{display:contents}
+.faq-invite{order:3;margin-top:0}
+#topics{display:flex;flex-wrap:wrap;gap:8px}
+#topics button{padding:10px 15px;font-size:14px}
+#topics svg{display:none}
+.faq-hero{margin-bottom:42px}
+.contact-faq{margin-top:58px;padding-top:48px}
+.contact-faq h2{margin:12px 0}
+}
+@media(max-width:760px){
+.education{grid-template-columns:1fr}
+.education>div+div{border-left:0;border-top:1px solid var(--line);padding:22px 0 0}
+.footer-grid{grid-template-columns:1fr 1fr;gap:24px}
+.footer-intro{grid-column:1/-1}
+.footer-action{flex-wrap:wrap}
+.footer-end{font-size:12px;flex-wrap:wrap;padding:16px 0}
+.footer-grid a:not(.link,.brand,.btn){min-height:40px}
+.faq-hero .kicker{font-size:10px;letter-spacing:.1em}
+.faq-hero h1{font-size:clamp(42px,11vw,78px)}
+.faq-search{gap:9px;padding:0 13px}
+.faq-search input{padding:16px 0}
+.contact-grid form{padding:20px}
+form :is(select,input,textarea){font-size:16px}
+#topics button{padding:10px 12px}
+.answers summary{gap:10px}
+}
+@media(max-width:380px){
+.wrap{width:92%}
+#menu,#theme{width:32px}
+header .btn{padding:0 10px}
+header .brand{font-size:20px}
+header .brand img{width:26px}
+.footer-end{gap:4px;font-size:11px}
+.footer-end a{gap:3px}
+.footer-grid{column-gap:10px}
+.photo figcaption span{font-size:30px}
+.contact-grid form{padding:16px}
+.contact-info>div{gap:8px}
+.contact-info svg{width:38px;height:38px;padding:8px}
+}
+@media(max-height:640px){
+.faq-sidebar,.about .career>div:first-child{position:static}
+}

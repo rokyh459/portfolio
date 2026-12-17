@@ -1,0 +1,10 @@
+Options -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+
+# Route only public pages. Assets and PHP includes are not URL aliases.
+RewriteRule ^(services|technologies|about|faq|contact|projects)/?$ index.php [END]
+RewriteRule ^projects/[a-z0-9-]+/?$ index.php [END]
+RewriteRule ^(index|services|technologies|about|faq|contact|projects|project)(?:\.html)?$ $1.php [END]
+RewriteRule ^404\.html$ 404 [R=301,L]
+RewriteRule ^404$ index.php [END]
