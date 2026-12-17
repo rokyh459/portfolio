@@ -2,14 +2,14 @@
 body:not(.index) main:after,.index #selected:before,main:before{display:none}
 .scenery{
   position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-  background:linear-gradient(90deg,#040915e0,transparent 85%),
-    linear-gradient(#05091780,#09102699 35%,#060c1bb0 80%,#060a15ed),
-    var(--landscape) 68% center/cover
+  background:linear-gradient(90deg,#040915c7,transparent 85%),
+    linear-gradient(#05091780,#09102673 35%,#060c1bb0 80%,#060a15ed),
+    var(--atmosphere) 70% center/cover
 }
 .light .scenery{
-  background:linear-gradient(90deg,#edf7fff5,#edf7ff69),
+  background:linear-gradient(90deg,#edf7ffdf,#edf7ff36),
     linear-gradient(#e6f5ff42,#f2f9ff80 47%,#ecf7ffe0 92%),
-    var(--landscape) 68% center/cover
+    var(--atmosphere) 70% center/cover
 }
 .sky-dust,.sky-dust:after{position:absolute;inset:0;content:""}
 .sky-dust{
@@ -64,12 +64,18 @@ body .gallery-title h1,body .catalog-heading h1,.inner>h1{font-weight:550}
   position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;
   padding:7%;aspect-ratio:2.22;color:white;
   background:radial-gradient(ellipse 55% 105% at 79% 62%,var(--halo),transparent),
-    linear-gradient(95deg,#080e21f5 6%,#0b12349c 62%,#160e2c80),url(../assets/sky.jpg) center 65%/cover
+    linear-gradient(95deg,#080e21,#111d41 62%,#160e2c)
 }
 .light .cover-link{
   color:#101f3b;background:radial-gradient(ellipse 55% 105% at 79% 62%,var(--halo),transparent),
-  linear-gradient(95deg,#ebf6fff7 4%,#ecf5ffc2 52%,#ffffff61),url(../assets/day.jpg) center 65%/cover
+  linear-gradient(95deg,#eef8ff,#d5eaff 62%,#f3f4ff)
 }
+.cover-link:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--hue);mask:url(../assets/trails.svg) center/cover;opacity:.52
+}
+.project-tile:nth-child(even) .cover-link:before{transform:scaleY(-1)}
+.project-tile:nth-child(3n) .cover-link:before{transform:scale(1.4) rotate(16deg)}
 .cover-link:hover{color:white}
 .cover-label{width:57%}
 .cover-label small{font-size:clamp(10px,.8vw,13px);letter-spacing:.14em;color:inherit;opacity:.85}

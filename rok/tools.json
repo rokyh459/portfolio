@@ -1,0 +1,107 @@
+{
+  "HTML5": [
+    "code",
+    "#ff8852",
+    "Semantic, accessible pages"
+  ],
+  "CSS3": [
+    "palette",
+    "#64aeff",
+    "Responsive layouts and motion"
+  ],
+  "JavaScript": [
+    "braces",
+    "#f3d64d",
+    "Interactive browser features"
+  ],
+  "TypeScript": [
+    "file-code-2",
+    "#70a7ff",
+    "Typed application logic"
+  ],
+  "React": [
+    "atom",
+    "#55d7ff",
+    "Reusable UI components"
+  ],
+  "Next.js": [
+    "triangle",
+    "#d7dcff",
+    "Server-rendered React pages"
+  ],
+  "Tailwind CSS": [
+    "wind",
+    "#43ddd1",
+    "Consistent interface styling"
+  ],
+  "Node.js": [
+    "hexagon",
+    "#7ed696",
+    "Backend services and scripts"
+  ],
+  "Rust": [
+    "settings",
+    "#f7a476",
+    "Performance-sensitive tools"
+  ],
+  "Express.js": [
+    "route",
+    "#a7bcf5",
+    "API routes and middleware"
+  ],
+  "PHP": [
+    "code-xml",
+    "#a3a5ff",
+    "Server-side web applications"
+  ],
+  "Laravel": [
+    "layers",
+    "#ff7979",
+    "Business logic and web APIs"
+  ],
+  "MySQL": [
+    "database",
+    "#60c2ff",
+    "Relational application data"
+  ],
+  "PostgreSQL": [
+    "table-2",
+    "#80a9ff",
+    "Complex relational queries"
+  ],
+  "MongoDB": [
+    "leaf",
+    "#66d693",
+    "Document-based storage"
+  ],
+  "Redis": [
+    "layers-2",
+    "#ff7c8a",
+    "Caching and job queues"
+  ],
+  "Git": [
+    "git-branch",
+    "#ff9973",
+    "Version control"
+  ],
+  "GitHub": [
+    "github",
+    "#c5c6fa",
+    "Code review and collaboration"
+  ],
+  "Docker": [
+    "container",
+    "#5eb7ff",
+    "Reproducible environments"
+  ],
+  "Linux": [
+    "terminal",
+    "#ffd372",
+    "Production server management"
+  ],
+  "REST APIs": [
+    "plug",
+    "#61e0c4",
+    "Third-party integrations"
+  ]
+}

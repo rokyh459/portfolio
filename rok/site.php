@@ -45,7 +45,7 @@ if (in_array($page, ['index','contact'], true)) require __DIR__.'/inquiry.php';
 function e($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function urlFor($p) { return 'projects/'.rawurlencode($p['slug']); }
 function icon($name) { echo '<i aria-hidden="true" data-lucide="'.e($name).'"></i>'; }
-function brand() { ?><a class="brand" href="./"><img src="assets/icons/logo.svg" alt="">RokByte</a><?php }
+function brand() { ?><a class="brand" href="./"><img src="assets/icons/logo.svg?v=2" width="36" height="36" alt="">RokByte</a><?php }
 function tags($items) { ?><div class="tags"><?php foreach($items as $tag): ?><span><?=e($tag)?></span><?php endforeach ?></div><?php }
 function links($p) {
     if (!$p['liveUrl'] && !empty($p['steps'])) echo '<a class="link" href="'.urlFor($p).'#walkthrough">Try walkthrough ↘</a>';
@@ -75,7 +75,7 @@ $path = $canonicalRoute;
 <meta property="og:description" content="<?=e($description)?>">
 <meta property="og:image" content="https://rokbyte.com/assets/sky.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/icons/logo.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="css/studio.css">
@@ -93,6 +93,11 @@ $path = $canonicalRoute;
 <?php endif ?>
 <link rel="stylesheet" href="css/lakeside.css?v=<?=filemtime(__DIR__.'/css/lakeside.css')?>">
 <link rel="stylesheet" href="css/horizon.css?v=<?=filemtime(__DIR__.'/css/horizon.css')?>">
+<link rel="stylesheet" href="css/identity.css?v=<?=filemtime(__DIR__.'/css/identity.css')?>">
+<?php if ($page === 'technologies'): ?>
+<link rel="stylesheet" href="css/technology.css">
+<script defer src="js/technology.js"></script>
+<?php endif ?>
 <script defer src="js/faq.js"></script>
 <script defer src="js/profile.js"></script>
 <script defer src="js/depth.js?v=<?=filemtime(__DIR__.'/js/depth.js')?>"></script>
@@ -142,13 +147,10 @@ $path = $canonicalRoute;
 <?php elseif($page==='services'): ?>
 <?php require __DIR__.'/capabilities.php' ?>
 <?php elseif($page==='technologies'): ?>
-<small>Tools I use</small><h1>Technology <em>Stack</em></h1>
-<div class="grid stack"><?php $i=0; foreach($content['stack'] as $name=>$tools): ?>
-<article><?php icon(['layout','server','database','terminal'][$i++]) ?><h3><?=e($name)?></h3><?=tags($tools)?></article>
-<?php endforeach ?></div>
+<?php require __DIR__.'/toolkit.php' ?>
 <?php elseif($page==='about'): ?>
 <?php profile(true) ?>
-<h2>Why choose <em>RokByte?</em></h2><div class="grid benefits"><?php foreach($content['benefits'] as $benefit): ?><div><?php icon('check') ?> <?=e($benefit)?></div><?php endforeach ?></div>
+<?php require __DIR__.'/credentials.php' ?>
 <?php elseif($page==='contact'): ?>
 <?php require __DIR__.'/form.php' ?>
 <section class="contact-faq">

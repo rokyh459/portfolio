@@ -53,10 +53,6 @@ function profile($full) {
         <article><small><?=e($dates)?></small><h3><?=e($company)?></h3><strong><?=e($role)?></strong><p><?=e($summary)?></p></article>
         <?php endforeach ?></div>
     </div>
-    <h2>My <em>education</em></h2>
-    <div class="education"><div><?php icon('graduation-cap') ?><small class="degree"><?php icon('check') ?> Completed</small><h3>BSc in Computer Science &amp; Engineering</h3><p>Dhaka International University</p></div>
-    <div><?php icon('book-open') ?><h3>Diploma in Engineering</h3><p>Chapai Nawabganj Polytechnic Institute</p></div>
-    <div><?php icon('school') ?><h3>HSC in Business Studies</h3><p>Higher Secondary Certificate</p></div></div>
     <?php endif;
 }
 

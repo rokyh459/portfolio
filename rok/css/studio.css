@@ -1,4 +1,4 @@
-﻿*{box-sizing:border-box}
+*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#070910;--ink:#f7f7fa;--muted:#a6acbc;--line:#ffffff24;--panel:#10131e;--accent:#a3b7ff;--glass:#080a12ed}
 :root.light{color-scheme:light;--bg:#f6f7fc;--ink:#101529;--muted:#565e73;--line:#10152b26;--panel:white;--accent:#445bbb;--glass:#f6f7fcee}
 html{scroll-behavior:smooth;scroll-padding-top:95px}
@@ -97,7 +97,7 @@ body:not(.index) main{background:radial-gradient(ellipse 70% 440px at 90% 0%,#45
 .stack .tags span{font-size:16px}
 .bio,.contact-grid{gap:7%}
 .bio h2{margin:0}
-.portrait{display:grid;place-items:center;font-size:130px;font-style:italic;background:linear-gradient(#06091966,#05061acc),url(../assets/sky.jpg) 70% center/cover;color:white}
+.portrait{display:grid;place-items:center;font-size:130px;font-style:italic;background:linear-gradient(#06091966,#05061acc),var(--atmosphere) 70% center/cover;color:white}
 .benefits{row-gap:0;font-size:20px}
 .contact-grid .link{margin-top:24px}
 label{display:block;margin-bottom:22px;font-size:14px}
