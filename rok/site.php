@@ -52,23 +52,10 @@ function links($p) {
     foreach (['liveUrl'=>'Live demo','githubUrl'=>'Source code'] as $field=>$label)
         if (preg_match('~^https?://~i',$p[$field] ?? '')) echo '<a class="link" href="'.e($p[$field]).'">'.$label.' ↗</a> ';
 }
-function cards($items) { ?>
-<div class="grid work">
-<?php foreach ($items as $p): ?>
-<article data-category="<?=e($p['category'])?>">
-<a href="<?=urlFor($p)?>" class="case">
-<div class="preview"><img width="960" height="600" loading="lazy" src="<?=e($p['thumbnail'])?>" alt="<?=e($p['title'])?> product artwork"><span><?=e($p['status'])?></span></div>
-<div class="row"><div><small><?=e($p['category'])?></small><h3><?=e($p['title'])?></h3></div><span class="circle"><?php icon('arrow-up-right') ?></span></div>
-<p><?=e($p['description'])?></p>
-<?=tags($p['technologies'])?>
-<span class="details">View details ↗</span>
-</a>
-<details><summary>Key features</summary><?=tags($p['features'])?></details>
-<?php links($p) ?>
-</article>
-<?php endforeach ?>
-</div>
-<?php }
+function cards($items, $home=false) {
+    $heading = $home ? 'h3' : 'h2';
+    foreach ($items as $p) require __DIR__.'/project-card.php';
+}
 $title = $item['title'] ?? ($page==='index' ? 'Full Stack Developer' : $nav[$page]);
 $description = $item['description'] ?? 'Explore RokByte’s full stack development work, custom web apps, e-commerce and SaaS services.';
 $path = $canonicalRoute;
@@ -104,10 +91,12 @@ $path = $canonicalRoute;
 <link rel="stylesheet" href="css/services.css">
 <script defer src="js/services.js"></script>
 <?php endif ?>
+<link rel="stylesheet" href="css/lakeside.css?v=<?=filemtime(__DIR__.'/css/lakeside.css')?>">
+<link rel="stylesheet" href="css/horizon.css?v=<?=filemtime(__DIR__.'/css/horizon.css')?>">
 <script defer src="js/faq.js"></script>
 <script defer src="js/profile.js"></script>
 <script defer src="js/depth.js?v=<?=filemtime(__DIR__.'/js/depth.js')?>"></script>
-<script>try{document.documentElement.classList.toggle('light',localStorage.rokTheme==='light')}catch{}</script>
+<script src="js/theme.js?v=<?=filemtime(__DIR__.'/js/theme.js')?>"></script>
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script defer src="js/studio.js?v=<?=filemtime(__DIR__.'/js/studio.js')?>"></script>
 </head>
@@ -122,6 +111,7 @@ $path = $canonicalRoute;
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><?php icon('menu') ?></button></div>
 </div><div id="progress"></div></header>
 <main>
+<div class="scenery" aria-hidden="true"><div class="sky-dust"></div></div>
 <?php if ($page==='index'): ?>
 <section class="hero"><div class="sky"><canvas aria-hidden="true"></canvas></div><div class="wrap">
 <div class="intro">
@@ -133,9 +123,11 @@ $path = $canonicalRoute;
 </div>
 <a href="#selected" class="scroll"><?php icon('arrow-down') ?> Scroll to explore</a>
 <button id="motion" class="circle" aria-label="Pause animation" aria-pressed="false"><?php icon('pause') ?></button>
-</div></section>
+</div>
+<?php require __DIR__.'/boat.php' ?>
+</section>
 <section class="wrap section" id="selected"><div class="row heading"><h2>Selected <em>Work</em></h2><a class="link" href="projects">All projects <?php icon('arrow-up-right') ?></a></div>
-<?php cards(array_filter($projects,fn($p)=>$p['featured'])) ?>
+<div class="collection-grid"><?php cards(array_filter($projects,fn($p)=>$p['featured']),true) ?></div>
 </section>
 <section class="wrap section"><?php profile(false) ?></section>
 <section class="wrap section"><?php testimonials($config) ?></section>

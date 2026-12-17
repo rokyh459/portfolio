@@ -1,0 +1,41 @@
+(() => {
+  const key = 'rokThemeOverride';
+  let override, timer;
+  try { override = sessionStorage.getItem(key); } catch {}
+
+  function refresh(toggle = false) {
+    const now = new Date();
+    const hour = now.getHours();
+    const daytime = hour >= 6 && hour < 18;
+    // Identify the local period by its end, keeping each night across midnight.
+    const end = new Date(now);
+    end.setHours(hour < 6 ? 6 : daytime ? 18 : 30, 0, 0, 0);
+    const period = String(end.getTime());
+    if (override && override !== period) override = null;
+    if (toggle) override = override ? null : period;
+    try {
+      if (override) sessionStorage.setItem(key, override);
+      else sessionStorage.removeItem(key);
+    } catch {}
+
+    const light = override ? !daytime : daytime;
+    document.documentElement.classList.toggle('light', light);
+    document.querySelector('#theme')?.setAttribute('aria-pressed', String(light));
+    clearTimeout(timer);
+    // Recheck device clock changes and wake precisely at the next boundary.
+    timer = setTimeout(refresh, Math.min(60000, end - now));
+  }
+
+  refresh();
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelector('#theme')?.addEventListener('click', () => refresh(true));
+    refresh();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+  window.addEventListener('pageshow', () => {
+    try { override = sessionStorage.getItem(key); } catch {}
+    refresh();
+  });
+})();

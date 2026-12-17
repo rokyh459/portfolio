@@ -1,7 +1,6 @@
 const header = document.querySelector('header');
 const menu = document.querySelector('#menu');
 const nav = document.querySelector('nav');
-const theme = document.querySelector('#theme');
 const progress = document.querySelector('#progress');
 
 function refreshHeader() {
@@ -27,12 +26,6 @@ addEventListener('scroll', refreshHeader, {passive:true});
 addEventListener('resize', refreshHeader);
 refreshHeader();
 
-theme.setAttribute('aria-pressed', document.documentElement.classList.contains('light'));
-theme.onclick = () => {
-  const light = document.documentElement.classList.toggle('light');
-  theme.setAttribute('aria-pressed', light);
-  try { localStorage.rokTheme = light ? 'light' : 'dark'; } catch {}
-};
 
 window.lucide?.createIcons();
 const viewer = document.querySelector('#viewer');

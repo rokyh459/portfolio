@@ -91,6 +91,11 @@
     h=cover?w/2:height;
     left=(width-w)*(matchMedia('(max-width:760px)').matches?.79:.65);
     top=(height-h)*.5;
+    // Project the foreground sails onto the water even when the scene is cropped.
+    hero.style.setProperty('--scene-left', canvas.parentElement.offsetLeft+left+'px');
+    hero.style.setProperty('--scene-top', canvas.parentElement.offsetTop+top+'px');
+    hero.style.setProperty('--scene-width', w+'px');
+    hero.style.setProperty('--scene-height', h+'px');
     ctx.setTransform(scale*w/2400,0,0,scale*h/1200,scale*left,scale*top);
     draw();
   }
@@ -212,7 +217,9 @@
     sync();
   };
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(hero);
-  new ResizeObserver(resize).observe(canvas);
+  const resizeScene = new ResizeObserver(resize);
+  resizeScene.observe(canvas);
+  resizeScene.observe(hero);
   document.addEventListener('visibilitychange',sync);
   new MutationObserver(()=>{
     day=document.documentElement.classList.contains('light');

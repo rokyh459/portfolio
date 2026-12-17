@@ -46,21 +46,5 @@ $featured = array_values(array_filter($projects,fn($project)=>$project['featured
         </div>
     </div>
     <span class="gallery-status" role="status"></span>
-    <div class="collection-grid">
-    <?php foreach ($projects as $p): ?>
-        <article class="project-tile" data-category="<?=e($p['category'])?>" style="--hue:<?=e($p['accent'])?>">
-            <a class="tile-art" href="<?=urlFor($p)?>" aria-label="View <?=e($p['title'])?> details">
-                <img loading="lazy" src="<?=e($p['thumbnail'])?>" alt="<?=e($p['title'])?> product artwork">
-            </a>
-            <div class="tile-copy">
-                <small><?=e($p['type'])?></small>
-                <h2><a href="<?=urlFor($p)?>"><?=e($p['title'])?> <?php icon('arrow-up-right') ?></a></h2>
-                <p><?=e($p['description'])?></p>
-                <?php tags($p['technologies']) ?>
-                <details><summary>Key features</summary><?php tags($p['features']) ?></details>
-                <div class="tile-links"><a href="<?=urlFor($p)?>">View details <?php icon('arrow-right') ?></a><?php links($p) ?></div>
-            </div>
-        </article>
-    <?php endforeach ?>
-    </div>
+    <div class="collection-grid"><?php cards($projects) ?></div>
 </section>
