@@ -37,12 +37,49 @@ body{--muted:#c3d1e5;--glass:#0a1021ee;--panel:#0d182ee8}
 .index .section{position:relative}
 .index .hero{box-shadow:0 65px 68px -52px #060a15}
 .light .index .hero{box-shadow:0 65px 68px -52px #f3f9ff}
-body .site-footer{background-color:var(--bg)}
+/* Let the fixed sky continue behind the footer and its forest layers. */
+html:not(.dev) body .site-footer{background:transparent}
 body .section :is(.offering,.phase,.stack article,.focus-grid article,.education,.answers .question,form,.modules article){backdrop-filter:blur(15px)}
 body .section :is(.offering,.phase,.stack article,.focus-grid article,.education,.answers .question,form,.modules article):hover{border-color:color-mix(in srgb,var(--accent) 52%,transparent)}
 body .section .kicker,.index #selected .heading em,.index main>.section h2 em{color:#c4dbff}
 .light body .section .kicker,.light .index #selected .heading em,.light .index main>.section h2 em{color:#24568d}
 .contact-faq,.career,.benefits,.index .section:has(>.question),.inner .brief{isolation:isolate}
+
+.home-faq{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:6%;align-items:start;isolation:isolate}
+.faq-lead{container-type:inline-size}
+.home-faq .faq-lead .btn{width:fit-content;padding-inline:22px}
+.home-faq .faq-lead h2{font-size:min(11.8cqi,72px);margin:18px 0 22px}
+.faq-lead p{max-width:42ch;font-size:clamp(16px,1.2vw,19px);line-height:1.7;margin-bottom:26px}
+.faq-preview{display:grid;gap:13px;--pad:clamp(14px,1.6vw,26px);--symbol:42px;--space:16px}
+body .home-faq .faq-preview details.question{
+ border:1px solid var(--line);border-radius:20px;padding-inline:var(--pad);
+ background:color-mix(in srgb,var(--panel) 74%,transparent);transition:border-color .25s
+}
+.home-faq .question summary{justify-content:start;gap:var(--space);padding:19px 0;line-height:1.35;font-size:clamp(17px,1.4vw,22px)}
+.faq-symbol,.home-faq .question summary:after{
+ display:grid;place-items:center;flex:none;width:var(--symbol);height:var(--symbol);
+ color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:13px
+}
+.faq-symbol svg{width:21px;height:21px}
+.home-faq .question summary:after{content:'+';margin-left:auto;border-radius:50%;width:32px;height:32px;font-size:22px;background:none;border:1px solid var(--line)}
+.home-faq .question[open] summary:after{transform:rotate(45deg);background:var(--ink);color:var(--bg)}
+body .home-faq .faq-preview details.question:is([open],:hover){border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+body .home-faq .faq-preview details.question[open]{
+ background:linear-gradient(115deg,#698dff19,transparent 65%,#45d5ea12),var(--panel);
+ box-shadow:0 12px 36px #101d500a
+}
+.home-faq .question p{margin:0;padding:0 4% 24px calc(var(--symbol) + var(--space));line-height:1.7}
+@media(max-width:850px){
+ .home-faq{grid-template-columns:100%;gap:32px}
+ .faq-lead p{max-width:58ch}
+}
+@media(max-width:540px){
+ .faq-preview{--symbol:32px;--space:10px}
+ .faq-symbol svg{width:17px;height:17px}
+ .home-faq .question summary{font-size:16px;padding:16px 0}
+ .home-faq .question summary:after{width:26px;height:26px}
+ .home-faq .question p{padding:0 0 18px;font-size:15px}
+}
 body .question:not(.answers .question,.tour .question){background:color-mix(in srgb,var(--panel) 83%,transparent);padding-inline:22px;backdrop-filter:blur(12px)}
 body .question:first-of-type{border-radius:16px 16px 0 0}
 body .question:last-of-type{border-radius:0 0 16px 16px}

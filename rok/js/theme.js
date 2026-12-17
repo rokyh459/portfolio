@@ -18,7 +18,7 @@
       else sessionStorage.removeItem(key);
     } catch {}
 
-    const light = override ? !daytime : daytime;
+    const light = !document.documentElement.classList.contains('dev') && (override ? !daytime : daytime);
     document.documentElement.classList.toggle('light', light);
     document.querySelector('#theme')?.setAttribute('aria-pressed', String(light));
     clearTimeout(timer);
@@ -26,6 +26,7 @@
     timer = setTimeout(refresh, Math.min(60000, end - now));
   }
 
+  document.addEventListener('portfolio-mode', () => refresh());
   refresh();
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('#theme')?.addEventListener('click', () => refresh(true));

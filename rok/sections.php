@@ -48,7 +48,9 @@ function profile($full) {
         </div>
     </section>
     <div class="career">
-        <div><small class="kicker">My path</small><h2>Work <em>experience</em></h2></div>
+        <div><small class="kicker">My path</small><h2>Work <em>experience</em></h2>
+            <p class="section-intro">In technical support, I learned to trace a problem by following the steps a customer took. I still do that as a Laravel developer. When I fix a bug or build a feature, I walk through the whole task to see how the change works for the person using it.</p>
+        </div>
         <div><?php foreach ($roles as [$company,$role,$dates,$summary]): ?>
         <article><small><?=e($dates)?></small><h3><?=e($company)?></h3><strong><?=e($role)?></strong><p><?=e($summary)?></p></article>
         <?php endforeach ?></div>
@@ -59,22 +61,31 @@ function profile($full) {
 function faqItems() {
     return json_decode(file_get_contents(__DIR__.'/questions.json'), true, 512, JSON_THROW_ON_ERROR);
 }
-function questions($limit = null) {
+function questions($limit = null, $preview = false) {
     foreach (array_slice(faqItems(),0,$limit) as $i=>$entry):
         [$question,$answer]=$entry; ?>
-    <details class="question" data-topic="<?=e($entry[2] ?? 'General')?>"><summary><span><?=e($question)?></span></summary><p><?=e($answer)?></p></details>
+    <details class="question" data-topic="<?=e($entry[2] ?? 'General')?>" <?= $preview && $i === 0 ? 'open' : '' ?>>
+        <summary>
+            <?php if ($preview): ?><span class="faq-symbol" aria-hidden="true"><?php icon(['layers','code-xml','wallet','clock'][$i] ?? 'circle-help') ?></span><?php endif ?>
+            <span><?=e($question)?></span>
+        </summary>
+        <p><?=e($answer)?></p>
+    </details>
     <?php endforeach;
 }
 
-function testimonials($config) {
-    $sample = !$config['testimonials'];
-    $quotes = $config['testimonials'] ?: [
+function portfolioReviews($config) {
+    return $config['testimonials'] ?: [
         ['quote'=>'We could try the booking flow on our phones before the rest of the site was ready. That made it easy to spot the step our customers would miss.','author'=>'Booking platform scenario'],
         ['quote'=>'Our support team wanted to see which tickets needed a reply. The new queue put that answer right on the first screen.','author'=>'Help desk scenario'],
-    ]; ?>
+    ];
+}
+function testimonials($config) {
+    $sample = !$config['testimonials'];
+    $quotes = portfolioReviews($config); ?>
     <div class="reviews" id="testimonials" aria-label="Client testimonials" role="region">
     <div class="reviews-title"><small class="kicker">Testimonials</small><h2>Client <em>voices.</em></h2>
-    <?php if($sample): ?><p>Sample quotes for illustration only.</p><?php endif ?>
+    <p>I like to put a working version in your hands early. You can try it on your own devices, show me where a step feels confusing, and help shape the next version before launch.</p>
     <div class="review-controls" hidden>
         <button class="circle" aria-label="Previous testimonial"><?php icon('arrow-left') ?></button>
         <span>01 / <?=sprintf('%02d',count($quotes))?></span>

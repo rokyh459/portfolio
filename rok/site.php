@@ -82,7 +82,7 @@ $path = $canonicalRoute;
 <link rel="stylesheet" href="css/depth.css?v=<?=filemtime(__DIR__.'/css/depth.css')?>">
 <link rel="stylesheet" href="css/showcase.css">
 <link rel="stylesheet" href="css/profile.css">
-<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/layout.css?v=<?=filemtime(__DIR__.'/css/layout.css')?>">
 <?php if ($page === 'projects'): ?>
 <link rel="stylesheet" href="css/gallery.css?v=<?=filemtime(__DIR__.'/css/gallery.css')?>">
 <script defer src="js/gallery.js?v=<?=filemtime(__DIR__.'/js/gallery.js')?>"></script>
@@ -98,6 +98,9 @@ $path = $canonicalRoute;
 <link rel="stylesheet" href="css/technology.css">
 <script defer src="js/technology.js"></script>
 <?php endif ?>
+<link rel="stylesheet" href="css/byte.css?v=<?=filemtime(__DIR__.'/css/byte.css')?>">
+<script>try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}</script>
+<script defer src="js/byte.js?v=<?=filemtime(__DIR__.'/js/byte.js')?>"></script>
 <script defer src="js/faq.js"></script>
 <script defer src="js/profile.js"></script>
 <script defer src="js/depth.js?v=<?=filemtime(__DIR__.'/js/depth.js')?>"></script>
@@ -107,12 +110,12 @@ $path = $canonicalRoute;
 </head>
 <body id="top" class="<?=e($page)?>">
 <header><div class="wrap row">
-<?php brand() ?>
+<?php brand() ?><a class="dev-copy serious-brand" href="./"><img src="assets/icons/logo.svg" alt="" width="40" height="40"> Roky Hossain</a>
 <nav id="nav"><?php foreach($nav as $path=>$label): ?>
 <a href="<?=$path==="index"?"./":$path?>" <?=($page==='project'?'projects':$page)===$path?'aria-current="page"':''?>><?=$label?></a>
 <?php endforeach ?></nav>
 <div class="actions"><button id="theme" aria-label="Toggle light theme"><?php icon('sun'); icon('moon') ?></button>
-<a href="contact" class="btn">Let's Talk <?php icon('arrow-up-right') ?></a>
+<a href="contact" class="btn"><span class="lake-copy">Let's Talk</span><span class="dev-copy">Let's connect</span> <?php icon('arrow-up-right') ?></a>
 <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><?php icon('menu') ?></button></div>
 </div><div id="progress"></div></header>
 <main>
@@ -121,22 +124,31 @@ $path = $canonicalRoute;
 <section class="hero"><div class="sky"><canvas aria-hidden="true"></canvas></div><div class="wrap">
 <div class="intro">
 <div class="eyebrow"><b></b> Available for projects</div>
-<h1>Full Stack<br><em>Developer.</em></h1>
-<p>I build fast, thoughtful web applications and digital products that make complex work feel simple.</p>
+<h1><span class="lake-copy">Full Stack<br><em>Developer.</em></span></h1>
+
+<p class="lake-copy">I build fast, thoughtful web applications and digital products that make complex work feel simple.</p>
 <div class="actions"><a class="btn" href="projects">Explore Projects <?php icon('arrow-down-right') ?></a>
 <a class="btn outline" href="#contact">Get in Touch <?php icon('arrow-up-right') ?></a></div>
 </div>
 <a href="#selected" class="scroll"><?php icon('arrow-down') ?> Scroll to explore</a>
 <button id="motion" class="circle" aria-label="Pause animation" aria-pressed="false"><?php icon('pause') ?></button>
 </div>
-<?php require __DIR__.'/boat.php' ?>
+<?php require __DIR__.'/boat.php'; require __DIR__.'/serious.php' ?>
 </section>
 <section class="wrap section" id="selected"><div class="row heading"><h2>Selected <em>Work</em></h2><a class="link" href="projects">All projects <?php icon('arrow-up-right') ?></a></div>
 <div class="collection-grid"><?php cards(array_filter($projects,fn($p)=>$p['featured']),true) ?></div>
 </section>
 <section class="wrap section"><?php profile(false) ?></section>
 <section class="wrap section"><?php testimonials($config) ?></section>
-<section class="wrap section"><div class="row heading"><h2>Common <em>Questions</em></h2><a class="link" href="faq">All FAQs ↗</a></div><?php questions(4) ?></section>
+<section class="wrap section home-faq" aria-labelledby="home-questions">
+    <div class="faq-lead">
+        <small class="kicker">Working together</small>
+        <h2 id="home-questions">Common <em>Questions</em></h2>
+        <p>Starting from scratch or improving an existing app? Here’s what to expect when we plan the work, budget and timeline.</p>
+        <a class="btn" href="faq">View all FAQs <?php icon('arrow-up-right') ?></a>
+    </div>
+    <div class="faq-preview"><?php questions(4, true) ?></div>
+</section>
 <section class="wrap section" id="contact"><?php require __DIR__.'/form.php' ?></section>
 <?php else: ?>
 <section class="wrap section inner">
@@ -155,6 +167,7 @@ $path = $canonicalRoute;
 <?php require __DIR__.'/form.php' ?>
 <section class="contact-faq">
 <div><small class="kicker">Before you send</small><h2>Common <em>questions.</em></h2>
+<p class="section-intro">Planning a project? Here’s how I estimate costs and timelines, work with remote teams, and improve existing applications.</p>
 <a href="faq" class="link">All questions <?php icon('arrow-up-right') ?></a></div>
 <div><?php questions(5) ?></div>
 </section>
@@ -165,4 +178,5 @@ $path = $canonicalRoute;
 <?php endif ?>
 </main>
 <?php require __DIR__.'/footer.php' ?>
+<?php require __DIR__.'/byte.php' ?>
 </body></html>

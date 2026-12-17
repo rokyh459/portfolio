@@ -3,7 +3,10 @@
 .education>div+div{border-left:1px solid var(--line);padding-left:30px}
 .contact-faq,.faq-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.4fr);gap:7%;align-items:start}
 .contact-faq{border-top:1px solid var(--line);margin-top:90px;padding-top:72px;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
-.contact-faq h2{margin:18px 0 26px}
+.contact-faq>div:first-child{container-type:inline-size}
+.inner .contact-faq h2{margin:18px 0 16px;font-size:min(11.5cqi,72px)}
+.inner .section-intro{max-width:52ch;font-size:clamp(16px,1.16vw,19px);line-height:1.75;color:var(--muted)}
+.contact-faq .section-intro{margin-bottom:20px}
 .faq main{background:radial-gradient(ellipse 70% 480px at 50% 0,#4659ed30,transparent)}
 .faq-hero{position:relative;text-align:center;isolation:isolate;margin-bottom:74px}
 .signal{position:absolute;width:100%;height:100%;inset:0;z-index:-1;stroke:#738bff55;stroke-width:1;fill:none;mask-image:linear-gradient(90deg,transparent,#000 7%,transparent 36%,transparent 64%,#000 93%,transparent)}
@@ -116,3 +119,4 @@ header .brand img{width:26px}
 @media(max-height:640px){
 .faq-sidebar,.about .career>div:first-child{position:static}
 }
+

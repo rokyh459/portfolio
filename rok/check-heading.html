@@ -1,0 +1,4 @@
+<body><script>
+for(let src of ['./','contact'])for(let width of [320,390,768,1024,1311,1920]){let f=document.createElement('iframe');f.width=width;f.src=src;document.body.append(f)}
+onload=async()=>{let results=[];for(let frame of document.querySelectorAll('iframe')){let d=frame.contentDocument;await d.fonts.ready;let h=d.querySelector('.contact-grid :is(h1,h2)');results.push([frame.width,h.clientWidth,h.scrollWidth,h.offsetHeight])}document.body.textContent=JSON.stringify(results)}
+</script>
