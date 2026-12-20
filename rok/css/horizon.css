@@ -25,12 +25,12 @@ body:not(.index) main:after,.index #selected:before,main:before{display:none}
 .light .sky-dust{display:none}
 @keyframes float-lights{from{opacity:.24;transform:translateY(16px)}to{opacity:.94;transform:translate(12px,-22px)}}
 body:has(.hero.paused) .sky-dust:after{animation-play-state:paused}
-body:not(.index) header:not(.solid):not(:has(.open)){background:linear-gradient(#070b1aed,transparent);backdrop-filter:none;border-color:transparent}
-.light body:not(.index) header:not(.solid):not(:has(.open)){background:linear-gradient(#ecf7ffed,transparent)}
+:where(html:not(.dev)) body:not(.index) header:not(.solid):not(:has(.open)){background:linear-gradient(#070b1aed,transparent);backdrop-filter:none;border-color:transparent}
+.light:where(:not(.dev)) body:not(.index) header:not(.solid):not(:has(.open)){background:linear-gradient(#ecf7ffed,transparent)}
 body{--muted:#c3d1e5;--glass:#0a1021ee;--panel:#0d182ee8}
 .light body{--muted:#324e6c;--glass:#f4faffee;--panel:#f8fcfff0}
 :is(.index .section,.inner) em{color:#c2d6ff}
-.light :is(.index .section,.inner) em{color:#255f94}
+.light:where(:not(.dev)) :is(.index .section,.inner) em{color:#255f94}
 .index main>.section+.section{border-top-color:var(--line)}
 .index .hero{background:#060a15}
 .index .hero:after{background-image:linear-gradient(90deg,#040615b0,transparent 65%),linear-gradient(transparent 80%,#060a15)}
@@ -41,8 +41,8 @@ body{--muted:#c3d1e5;--glass:#0a1021ee;--panel:#0d182ee8}
 html:not(.dev) body .site-footer{background:transparent}
 body .section :is(.offering,.phase,.stack article,.focus-grid article,.education,.answers .question,form,.modules article){backdrop-filter:blur(15px)}
 body .section :is(.offering,.phase,.stack article,.focus-grid article,.education,.answers .question,form,.modules article):hover{border-color:color-mix(in srgb,var(--accent) 52%,transparent)}
-body .section .kicker,.index #selected .heading em,.index main>.section h2 em{color:#c4dbff}
-.light body .section .kicker,.light .index #selected .heading em,.light .index main>.section h2 em{color:#24568d}
+:where(html:not(.dev)) body .section .kicker,:where(html:not(.dev)) .index #selected .heading em,:where(html:not(.dev)) .index main>.section h2 em{color:#c4dbff}
+.light:where(:not(.dev)) body .section .kicker,.light:where(:not(.dev)) .index #selected .heading em,.light:where(:not(.dev)) .index main>.section h2 em{color:#24568d}
 .contact-faq,.career,.benefits,.index .section:has(>.question),.inner .brief{isolation:isolate}
 
 .home-faq{display:grid;grid-template-columns: minmax(0,2fr) minmax(0,3fr);gap:6%;align-items:start;isolation:isolate}

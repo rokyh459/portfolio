@@ -1,15 +1,15 @@
 <?php
-if (!isset($page)) exit;
-$config = require __DIR__.'/config.php';
-$content = json_decode(file_get_contents(__DIR__.'/content.json'), true, 512, JSON_THROW_ON_ERROR);
-$source = file_get_contents(__DIR__.'/js/projects.js');
-$projects = json_decode(substr($source, strpos($source,'['), strrpos($source,']')-strpos($source,'[')+1), true, 512, JSON_THROW_ON_ERROR);
+if (!defined('PORTFOLIO_ROOT')) exit;
+$config = require PORTFOLIO_ROOT.'/config.php';
+require_once __DIR__.'/content.php';
+$content = portfolioContent('content');
+$projects = portfolioContent('projects');
 $nav = ['index'=>'Home','projects'=>'Projects','services'=>'Services','technologies'=>'Technologies','about'=>'About','faq'=>'FAQ','contact'=>'Contact'];
 // Resolve routes relative to the installation directory, including Wamp subfolders.
 $root = rtrim(str_replace('\\','/',dirname($_SERVER['SCRIPT_NAME'])), '/').'/';
 function missingPage($root) {
     http_response_code(404);
-    echo str_replace('href="./"', 'href="'.e($root).'"', file_get_contents(__DIR__.'/404.html'));
+    echo str_replace('<head>', '<head><base href="'.e($root).'">', file_get_contents(__DIR__.'/404.html'));
     exit;
 }
 $request = explode('?', $_SERVER['REQUEST_URI'], 2)[0];
@@ -17,12 +17,14 @@ $route = substr($request, strlen($root));
 $alias = preg_replace('~\.(php|html)$~', '', rtrim($route,'/'));
 if ($route === '') {
     $page = 'index';
-} elseif (isset($nav[$alias])) {
+} elseif (isset($nav[$alias]) || $alias === 'start-project') {
     $page = $alias;
 } elseif (preg_match('~^projects/([a-z0-9-]+)/?$~D', $route, $match)) {
     $page = 'project';
     $_GET['slug'] = $match[1];
-} elseif ($alias !== 'project' || $page !== 'project') {
+} elseif ($alias === 'project') {
+    $page = 'project';
+} else {
     missingPage($root);
 }
 $canonicalRoute = $page === 'index' ? '' : $page;
@@ -41,7 +43,7 @@ if ($route !== $canonicalRoute && in_array($_SERVER['REQUEST_METHOD'],['GET','HE
 }
 require __DIR__.'/sections.php';
 $options = [...array_column($content['services'],1), 'Other'];
-if (in_array($page, ['index','contact'], true)) require __DIR__.'/inquiry.php';
+if (in_array($page, ['index','contact','start-project'], true)) require PORTFOLIO_ROOT.'/inquiry.php';
 function e($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function urlFor($p) { return 'projects/'.rawurlencode($p['slug']); }
 function icon($name) { echo '<i aria-hidden="true" data-lucide="'.e($name).'"></i>'; }
@@ -56,7 +58,7 @@ function cards($items, $home=false) {
     $heading = $home ? 'h3' : 'h2';
     foreach ($items as $p) require __DIR__.'/project-card.php';
 }
-$title = $item['title'] ?? ($page==='index' ? 'Full Stack Developer' : $nav[$page]);
+$title = $item['title'] ?? ($page==='index' ? 'Full Stack Developer' : ($nav[$page] ?? 'Start a Project'));
 $description = $item['description'] ?? 'Explore RokByte’s full stack development work, custom web apps, e-commerce and SaaS services.';
 $path = $canonicalRoute;
 ?>
@@ -79,34 +81,34 @@ $path = $canonicalRoute;
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="css/studio.css">
-<link rel="stylesheet" href="css/depth.css?v=<?=filemtime(__DIR__.'/css/depth.css')?>">
+<link rel="stylesheet" href="css/depth.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/depth.css')?>">
 <link rel="stylesheet" href="css/showcase.css">
 <link rel="stylesheet" href="css/profile.css">
-<link rel="stylesheet" href="css/layout.css?v=<?=filemtime(__DIR__.'/css/layout.css')?>">
+<link rel="stylesheet" href="css/layout.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/layout.css')?>">
 <?php if ($page === 'projects'): ?>
-<link rel="stylesheet" href="css/gallery.css?v=<?=filemtime(__DIR__.'/css/gallery.css')?>">
-<script defer src="js/gallery.js?v=<?=filemtime(__DIR__.'/js/gallery.js')?>"></script>
+<link rel="stylesheet" href="css/gallery.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/gallery.css')?>">
+<script defer src="js/gallery.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/gallery.js')?>"></script>
 <?php endif ?>
 <?php if ($page === 'services'): ?>
 <link rel="stylesheet" href="css/services.css">
 <script defer src="js/services.js"></script>
 <?php endif ?>
-<link rel="stylesheet" href="css/lakeside.css?v=<?=filemtime(__DIR__.'/css/lakeside.css')?>">
-<link rel="stylesheet" href="css/horizon.css?v=<?=filemtime(__DIR__.'/css/horizon.css')?>">
-<link rel="stylesheet" href="css/identity.css?v=<?=filemtime(__DIR__.'/css/identity.css')?>">
+<link rel="stylesheet" href="css/lakeside.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/lakeside.css')?>">
+<link rel="stylesheet" href="css/horizon.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/horizon.css')?>">
+<link rel="stylesheet" href="css/identity.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/identity.css')?>">
 <?php if ($page === 'technologies'): ?>
 <link rel="stylesheet" href="css/technology.css">
 <script defer src="js/technology.js"></script>
 <?php endif ?>
-<link rel="stylesheet" href="css/byte.css?v=<?=filemtime(__DIR__.'/css/byte.css')?>">
+<link rel="stylesheet" href="css/byte.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/byte.css')?>">
 <script>try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}</script>
-<script defer src="js/byte.js?v=<?=filemtime(__DIR__.'/js/byte.js')?>"></script>
+<script defer src="js/byte.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/byte.js')?>"></script>
 <script defer src="js/faq.js"></script>
 <script defer src="js/profile.js"></script>
-<script defer src="js/depth.js?v=<?=filemtime(__DIR__.'/js/depth.js')?>"></script>
-<script src="js/theme.js?v=<?=filemtime(__DIR__.'/js/theme.js')?>"></script>
+<script defer src="js/depth.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/depth.js')?>"></script>
+<script src="js/theme.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/theme.js')?>"></script>
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script defer src="js/studio.js?v=<?=filemtime(__DIR__.'/js/studio.js')?>"></script>
+<script defer src="js/studio.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/studio.js')?>"></script>
 </head>
 <body id="top" class="<?=e($page)?>">
 <header><div class="wrap row">
@@ -121,59 +123,10 @@ $path = $canonicalRoute;
 <main>
 <div class="scenery" aria-hidden="true"><div class="sky-dust"></div></div>
 <?php if ($page==='index'): ?>
-<section class="hero"><div class="sky"><canvas aria-hidden="true"></canvas></div><div class="wrap">
-<div class="intro">
-<div class="eyebrow"><b></b> Available for projects</div>
-<h1><span class="lake-copy">Full Stack<br><em>Developer.</em></span></h1>
-
-<p class="lake-copy">I build fast, thoughtful web applications and digital products that make complex work feel simple.</p>
-<div class="actions"><a class="btn" href="projects">Explore Projects <?php icon('arrow-down-right') ?></a>
-<a class="btn outline" href="#contact">Get in Touch <?php icon('arrow-up-right') ?></a></div>
-</div>
-<a href="#selected" class="scroll"><?php icon('arrow-down') ?> Scroll to explore</a>
-<button id="motion" class="circle" aria-label="Pause animation" aria-pressed="false"><?php icon('pause') ?></button>
-</div>
-<?php require __DIR__.'/boat.php'; require __DIR__.'/serious.php' ?>
-</section>
-<section class="wrap section" id="selected"><div class="row heading"><h2>Selected <em>Work</em></h2><a class="link" href="projects">All projects <?php icon('arrow-up-right') ?></a></div>
-<div class="collection-grid"><?php cards(array_filter($projects,fn($p)=>$p['featured']),true) ?></div>
-</section>
-<section class="wrap section"><?php profile(false) ?></section>
-<section class="wrap section"><?php testimonials($config) ?></section>
-<section class="wrap section home-faq" aria-labelledby="home-questions">
-    <div class="faq-lead">
-        <small class="kicker">Working together</small>
-        <h2 id="home-questions">Common <em>Questions</em></h2>
-        <p>Starting from scratch or improving an existing app? Here’s what to expect when we plan the work, budget and timeline.</p>
-        <a class="btn" href="faq">View all FAQs <?php icon('arrow-up-right') ?></a>
-    </div>
-    <div class="faq-preview"><?php questions(4, true) ?></div>
-</section>
-<section class="wrap section" id="contact"><?php require __DIR__.'/form.php' ?></section>
+<?php require __DIR__.'/index.php' ?>
 <?php else: ?>
 <section class="wrap section inner">
-<?php if ($page==='projects'): ?>
-<?php require __DIR__.'/gallery.php' ?>
-<?php elseif(isset($item)): ?>
-<?php require __DIR__.'/product.php' ?>
-<?php elseif($page==='services'): ?>
-<?php require __DIR__.'/capabilities.php' ?>
-<?php elseif($page==='technologies'): ?>
-<?php require __DIR__.'/toolkit.php' ?>
-<?php elseif($page==='about'): ?>
-<?php profile(true) ?>
-<?php require __DIR__.'/credentials.php' ?>
-<?php elseif($page==='contact'): ?>
-<?php require __DIR__.'/form.php' ?>
-<section class="contact-faq">
-<div><small class="kicker">Before you send</small><h2>Common <em>questions.</em></h2>
-<p class="section-intro">Planning a project? Here’s how I estimate costs and timelines, work with remote teams, and improve existing applications.</p>
-<a href="faq" class="link">All questions <?php icon('arrow-up-right') ?></a></div>
-<div><?php questions(5) ?></div>
-</section>
-<?php elseif($page==='faq'): ?>
-<?php require __DIR__.'/faq-content.php' ?>
-<?php endif ?>
+<?php require __DIR__.'/'.$page.'.php' ?>
 </section>
 <?php endif ?>
 </main>

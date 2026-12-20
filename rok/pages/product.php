@@ -10,6 +10,7 @@
         <h1><?=e($item['title'])?></h1>
         <p><?=e($item['description'])?></p>
         <div class="actions">
+            <a class="btn" href="start-project?project=<?=rawurlencode($item['slug'])?>">Build something similar <?php icon('arrow-up-right') ?></a>
             <?php if ($item['liveUrl']): ?><a class="btn" href="<?=e($item['liveUrl'])?>" target="_blank" rel="noopener">Live demo <?php icon('arrow-up-right') ?></a><?php endif ?>
             <?php if (!empty($item['steps'])): ?><a class="btn <?=$item['liveUrl']?'outline':''?>" href="<?=urlFor($item)?>#walkthrough">Walkthrough <?php icon('arrow-down') ?></a><?php endif ?>
             <?php if ($item['githubUrl']): ?><a class="link" href="<?=e($item['githubUrl'])?>">Source code ↗</a><?php endif ?>

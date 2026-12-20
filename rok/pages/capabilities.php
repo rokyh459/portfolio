@@ -17,7 +17,7 @@ $phases = [
 </div>
 <div class="catalog">
 <?php foreach($content['services'] as $i=>[$symbol,$title,$copy,$features]): ?>
-    <a class="offering" style="--glow:<?=$tones[$i%count($tones)]?>" href="contact?service=<?=rawurlencode($title)?>">
+    <a class="offering" style="--glow:<?=$tones[$i%count($tones)]?>" href="start-project?service=<?=rawurlencode($title)?>">
         <div class="offer-top"><span><?php icon($symbol) ?></span><?php icon('arrow-up-right') ?></div>
         <?php require __DIR__.'/service-art.php' ?>
         <h2><?=e($title)?></h2>

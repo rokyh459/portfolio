@@ -1,7 +1,7 @@
 <?php
 if (!isset($content)) exit;
 $groups = $content['stack'];
-$tools = json_decode(file_get_contents(__DIR__.'/tools.json'),true,512,JSON_THROW_ON_ERROR);
+$tools = portfolioContent('tools');
 $colors = ['#70dfff','#9c9aff','#ca8fff','#71e5bb'];
 $symbols = ['panels-top-left','braces','database','terminal'];
 ?>

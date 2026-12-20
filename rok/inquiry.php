@@ -3,7 +3,15 @@ if (!isset($config)) exit;
 session_start();
 $_SESSION['token'] ??= bin2hex(random_bytes(24));
 $fields = ['Name'=>80, 'Email'=>254, 'Service'=>90, 'Budget'=>80, 'Details'=>4000];
+$brief = $page === 'start-project';
+if ($brief) {
+    $fields = ['Name'=>80, 'Email'=>254, 'Service'=>90, 'Reference'=>150, 'Budget'=>80, 'Timeline'=>80, 'Details'=>4000];
+    $references = array_column($projects, 'title', 'slug');
+}
 $values = array_fill_keys(array_keys($fields), '');
+if ($brief && is_string($_GET['project'] ?? null)) {
+    $values['Reference'] = $references[$_GET['project']] ?? '';
+}
 $sent = !empty($_SESSION['sent']);
 unset($_SESSION['sent']);
 $error = '';
@@ -11,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($fields as $name=>$max) {
         $value = $_POST[$name] ?? '';
         $values[$name] = is_string($value) ? trim($value) : '';
-        if (($name !== 'Budget' && $values[$name] === '') ||
+        if ((!in_array($name, ['Budget','Timeline','Reference'], true) && $values[$name] === '') ||
             !preg_match('/^.{0,'.$max.'}$/usD', $values[$name])) {
             $error = 'Please check the required fields and their lengths.';
         }
@@ -21,13 +29,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Enter a valid reply email address.';
     }
     if (!in_array($values['Service'], $options, true)) $error = 'Choose a project type.';
+    if ($brief && $values['Reference'] !== '' && !in_array($values['Reference'], $references, true)) {
+        $error = 'Choose a project from the portfolio or leave the reference blank.';
+    }
     if (!is_string($_POST['token'] ?? null) || !hash_equals($_SESSION['token'], $_POST['token']) || !empty($_POST['company_url'])) {
         $error = 'Please refresh the page and try again.';
     }
     if (time() - ($_SESSION['last'] ?? 0) < 45) $error = 'Please wait a minute before trying again.';
     if (!$error) {
         $message = '';
-        foreach ($values as $key=>$value) $message .= "$key: $value\r\n\r\n";
+        if ($brief) $config['subject'] = 'Project request – '.$values['Service'];
+        foreach ($values as $key=>$value) {
+            if ($value !== '') $message .= "$key: $value\r\n\r\n";
+        }
         require_once __DIR__.'/delivery.php';
         if (deliver($config, $email, $message)) {
             $_SESSION['last'] = time();

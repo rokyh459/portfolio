@@ -32,7 +32,7 @@
                 </g>
             </svg>
             <h2>Let's <em>build.</em></h2>
-            <a href="<?=$page==='contact'?'#top' :'contact'?>" class="btn">Start a project <?php icon('arrow-up-right') ?></a>
+            <a href="<?=$page==='start-project'?'#top' :'start-project'?>" class="btn">Start a project <?php icon('arrow-up-right') ?></a>
         </div>
     </div>
     <div class="footer-mark" aria-hidden="true">RokByte</div>

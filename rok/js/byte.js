@@ -1,109 +1,230 @@
 (() => {
   const root = document.documentElement;
   const bot = document.querySelector('#byte');
+  const panel = bot?.querySelector('.speech');
   const switcher = document.querySelector('#style-switch');
-  const greeting = document.querySelector('#greeting');
+  const invite = document.querySelector('#mode-invite');
+  const mode = invite.querySelector('#byte-mode');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function read(key, storage = 'localStorage') {
+  function read(key, storage = 'sessionStorage') {
     try { return window[storage].getItem(key); } catch { return null; }
   }
-  function save(key, value, storage = 'localStorage') {
+  function save(key, value, storage = 'sessionStorage') {
     try { window[storage].setItem(key, value); } catch {}
   }
-  let timer, started, done = false;
-  let elapsed = Number(read('byteElapsed','sessionStorage')) || 0;
-
   function style(dev) {
     root.classList.toggle('dev', dev);
     document.dispatchEvent(new Event('portfolio-mode'));
-    switcher.textContent = dev ? '☾  Switch to Chill Mode' : '</>  Switch to Serious Mode';
+    switcher.textContent = dev ? '☾  Switch to Chill Mode' : '</>  Switch to Business Mode';
+    invite.querySelector('p').textContent = "Hey! 👋 I’m Roky Hossain. Are you enjoying " +
+      (dev ? 'Business Mode?' : 'Chill Mode?');
+    mode.textContent = dev ? 'Try Chill Mode 😎' : 'Try Business Mode 💼';
     switcher.hidden = false;
   }
-  function finish() {
-    done = true;
-    clearTimeout(timer);
-    save('byteDone','yes');
-  }
-  function dismiss() {
-    finish();
-    bot.hidden = true;
-  }
-  function choose(dev) {
-    finish();
-    save('byteStyle', dev ? 'dev' : 'lake');
-    if (root.classList.contains('dev') === dev) return;
-    if (!reduced.matches && document.startViewTransition) {
-      document.startViewTransition(() => style(dev));
-    } else {
+
+  let switching = false;
+  async function choose() {
+    if (switching) return;
+    dismissInvite();
+    switching = true;
+    const dev = !root.classList.contains('dev');
+    const update = () => {
       style(dev);
-      if (!reduced.matches) {
-        root.classList.add('mode-fade');
-        setTimeout(() => root.classList.remove('mode-fade'), 460);
-      }
+      save('byteStyle', dev ? 'dev' : 'lake', 'localStorage');
+    };
+    try {
+      if (reduced.matches) return update();
+      if (document.startViewTransition) {
+        await document.startViewTransition(update).finished;
+      } else if (document.body.animate) {
+        await document.body.animate([{opacity:1},{opacity:.15}], {duration:170, easing:'ease-in'}).finished;
+        update();
+        await document.body.animate([{opacity:.15},{opacity:1}], {duration:290, easing:'ease-out'}).finished;
+      } else update();
+    } finally {
+      switching = false;
     }
   }
-  function answer(dev) {
-    bot.querySelector('.choices').hidden = true;
-    bot.classList.add('answered');
-    greeting.textContent = dev
-      ? "Switching to professional mode! 💼 Let's keep things classy. You can always switch back to Chill Mode whenever you want!"
-      : "Awesome! Glad you like it! 😎 Chill mode stays on. I've got some cool things here for you to explore!";
-    choose(dev);
-    setTimeout(() => bot.hidden = true, 9500);
-  }
-  switcher.onclick = () => {
-    bot.hidden = true;
-    choose(!root.classList.contains('dev'));
-  };
-  bot.querySelector('.hide-byte').onclick = dismiss;
-  bot.querySelector('#keep-view').onclick = () => answer(false);
-  bot.querySelector('#try-dev').onclick = () => answer(true);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !bot.hidden && !document.querySelector('dialog[open]')) dismiss();
+  switcher.onclick = mode.onclick = choose;
+  invite.querySelector('.hide-byte').onclick = invite.querySelector('.keep-mode').onclick = dismissInvite;
+  window.addEventListener('storage', e => {
+    if (e.key === 'byteStyle') style(e.newValue === 'dev');
   });
 
-  // Carry only visible time across page navigations in this tab.
+  // A cache-bypassing reload starts a fresh invitation in this browser.
+  const navigation = performance.getEntriesByType('navigation')[0];
+  const hardReload = navigation?.type === 'reload' && invite.hasAttribute('data-bypass-cache');
+  const inviteDelay = 30000;
+  let inviteTimer, nextInvite;
+  let invited = false;
+  if (hardReload) {
+    save('modeInviteSeen', 'no', 'localStorage');
+    save('inviteRemaining', inviteDelay);
+  }
+  function dismissInvite() {
+    invite.hidden = true;
+  }
+  function startInvite() {
+    if (document.hidden || nextInvite != null || invited || read('modeInviteSeen','localStorage') === 'yes') return;
+    const delay = Number(read('inviteRemaining')) || inviteDelay;
+    nextInvite = performance.now() + delay;
+    inviteTimer = setTimeout(showInvite, delay);
+  }
+  function showInvite() {
+    if (document.hidden || read('modeInviteSeen','localStorage') === 'yes') return;
+    if ((panel && !panel.hidden) || document.querySelector('dialog[open],nav.open') ||
+        document.activeElement?.closest('form')) {
+      inviteTimer = setTimeout(showInvite, 1000);
+      return;
+    }
+    nextInvite = null;
+    invited = true;
+    save('modeInviteSeen', 'yes', 'localStorage');
+    save('inviteRemaining', inviteDelay);
+    invite.hidden = false;
+  }
+
   function pause() {
-    clearTimeout(timer);
-    if (started == null || done) return;
-    elapsed += performance.now() - started;
-    started = null;
-    save('byteElapsed', elapsed, 'sessionStorage');
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (done || document.hidden || !bot.hidden) return;
-    started ??= performance.now();
-    const remaining = 60000 - elapsed - (performance.now() - started);
-    if (remaining > 0) {
-      timer = setTimeout(schedule, Math.ceil(remaining));
-      return;
+    if (nextInvite != null) {
+      save('inviteRemaining', Math.max(1, nextInvite - performance.now()));
+      nextInvite = null;
+      clearTimeout(inviteTimer);
+      dismissInvite();
     }
-    if (document.querySelector('dialog[open],nav.open') || document.activeElement?.closest('form')) {
-      timer = setTimeout(schedule, 1200);
-      return;
-    }
-    bot.hidden = false;
-    greeting.textContent = "Hey bro! 👋 I'm Roky Hossain. How are you liking this chill mode of my website? 😎";
   }
+
   function restore() {
-    const preference = read('byteStyle');
-    if (preference) style(preference === 'dev');
-    if (preference || read('byteDone')) {
-      done = true;
+    const preference = read('byteStyle','localStorage');
+    style(preference ? preference === 'dev' : root.classList.contains('dev'));
+    startInvite();
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') dismissInvite();
+  });
+  document.addEventListener('visibilitychange', () => document.hidden ? pause() : startInvite());
+  window.addEventListener('pagehide', () => { pause(); dismissInvite(); });
+  window.addEventListener('pageshow', restore);
+  restore();
+
+  if (bot) initChat();
+
+  function initChat() {
+    const launcher = bot.querySelector('.byte-launch');
+    const form = bot.querySelector('form');
+    const log = bot.querySelector('#byte-log');
+    const input = form.elements.message;
+    const suggestions = bot.querySelectorAll('.choices button');
+
+    function greet() {
+      const hour = new Date().getHours();
+      const time = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening';
+      const greeting = 'Good ' + time + '! 👋';
+      for (const label of bot.querySelectorAll('.byte-salutation')) {
+        if (label.textContent !== greeting) label.textContent = greeting;
+      }
+    }
+    function openChat(open) {
+      if (open) dismissInvite();
+      greet();
+      bot.hidden = false;
+      panel.hidden = !open;
+      launcher.setAttribute('aria-expanded', String(open));
+      save('byteSeen', 'yes');
+      log.scrollTop = log.scrollHeight;
+    }
+    launcher.onclick = () => {
+      openChat(panel.hidden);
+      if (!panel.hidden) input.focus();
+    };
+    bot.querySelector('.hide-byte').onclick = () => {
+      openChat(false);
+      launcher.focus({preventScroll:true});
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !bot.hidden && !panel.hidden && !document.querySelector('dialog[open]')) openChat(false);
+    });
+
+    function bubble(text, type) {
+      const node = document.createElement('div');
+      node.className = type;
+      node.textContent = text;
+      log.append(node);
+      while (log.childElementCount > 25) log.firstElementChild.remove();
+      log.scrollTop = log.scrollHeight;
+      return node;
+    }
+    async function ask(message) {
+      if (!message || form.matches('[aria-busy=true]')) return;
+      form.setAttribute('aria-busy','true');
+      for (const button of [...suggestions,form.querySelector('button')]) button.disabled = true;
+      bubble(message, 'visitor');
+      const pending = bubble('Byte is typing…', 'pending');
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 40000);
+      try {
+        const response = await fetch(form.action, {
+          method:'POST', signal:controller.signal,
+          headers:{'Content-Type':'application/json','X-Byte-Chat':'1'},
+          body:JSON.stringify({message})
+        });
+        const data = await response.json();
+        if (typeof data.reply !== 'string') throw new Error();
+        pending.textContent = data.reply;
+        pending.className = data.source === 'ai' ? 'ai-reply' : data.source === 'guide' ? 'guide' : 'reply';
+      } catch {
+        pending.className = 'reply';
+        pending.textContent = 'I couldn’t connect. Please try again or use Request a quote.';
+      } finally {
+        clearTimeout(timeout);
+        log.scrollTop = log.scrollHeight;
+        form.removeAttribute('aria-busy');
+        for (const button of [...suggestions,form.querySelector('button')]) button.disabled = false;
+      }
+    }
+    form.onsubmit = event => {
+      event.preventDefault();
+      if (form.hasAttribute('aria-busy')) return;
+      ask(input.value.trim());
+      input.value = '';
+    };
+    for (const button of suggestions) button.onclick = () => ask(button.textContent);
+
+    // The right-hand chat launcher still appears after ten visible seconds.
+    let timer, started;
+    let elapsed = Number(read('byteElapsed')) || 0;
+    function pause() {
       clearTimeout(timer);
-      bot.hidden = true;
-    } else {
-      elapsed = Number(read('byteElapsed','sessionStorage')) || elapsed;
+      if (started == null || !bot.hidden) return;
+      elapsed += performance.now() - started;
+      started = null;
+      save('byteElapsed', elapsed);
+    }
+    function schedule() {
+
+      clearTimeout(timer);
+      if (document.hidden || !bot.hidden) return;
+      if (read('byteSeen')) return openChat(false);
+      started ??= performance.now();
+      const remaining = 10000 - elapsed - (performance.now() - started);
+      if (remaining > 0) timer = setTimeout(schedule, Math.ceil(remaining));
+      else if (document.querySelector('dialog[open],nav.open') || document.activeElement?.closest('form')) {
+        timer = setTimeout(schedule, 1000);
+      } else openChat(false);
+    }
+    function restore() {
+      elapsed = Number(read('byteElapsed')) || elapsed;
       schedule();
     }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return pause();
+      greet();
+      schedule();
+    });
+    setInterval(() => {
+      if (!document.hidden && !bot.hidden && panel.hidden) greet();
+    }, 60000);
+    window.addEventListener('pagehide', pause);
+    window.addEventListener('pageshow', restore);
+    restore();
   }
-  document.addEventListener('visibilitychange', () => document.hidden ? pause() : schedule());
-  window.addEventListener('pagehide', pause);
-  window.addEventListener('pageshow', restore);
-  window.addEventListener('storage', e => {
-    if (e.key === 'byteStyle' || e.key === 'byteDone') restore();
-  });
-  style(root.classList.contains('dev'));
-  restore();
 })();

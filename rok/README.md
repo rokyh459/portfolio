@@ -6,19 +6,42 @@ Run PHP 8.2+ with sessions and OpenSSL. Run `composer install --no-dev` if vendo
 
 On Apache, deploy .htaccess with mod_rewrite and AllowOverride All enabled. Public links use /services, /contact and /projects/flixoo relative to the installation directory. Old page URLs redirect permanently. Wamp preview is available at http://localhost/portfolio/rok/.
 
-- The PHP pages share site.php. sections.php contains homepage components and product walkthroughs. js/projects.js holds six projects from the existing RokByte portfolio. Keep the array valid JSON, with unique slugs. Featured items appear on the homepage. A null liveUrl uses the local walkthrough. Restore HelpDX's URL when the external demo is online.
+- Root index.php loads pages/site.php. All page templates and shared components are in pages/. pages/content.php reads JSON datasets from pages/content/. pages/content/projects.json holds six projects from the existing RokByte portfolio. Keep the array valid JSON, with unique slugs. Featured items appear on the homepage. A null liveUrl uses the local walkthrough. Restore HelpDX's URL when the external demo is online.
 - Product walkthroughs contain fictional example records. The project role and technology fields describe the work listed in the original portfolio.
-- Edit questions.json for FAQ content and content.json for services, process and stack. In config.php replace the empty testimonials array with approved entries containing quote and author. This removes all sample quotes. Review the public contact address and social profiles before launch.
+- Edit pages/content/questions.json for FAQs, pages/content/tools.json for tools and pages/content/content.json for services, process and stack. In config.php replace the empty testimonials array with approved entries containing quote and author. This removes all sample quotes. Review the public contact address and social profiles before launch.
 - js/depth.js animates birds, water, moonlight and fireflies over assets/sky.jpg at night and assets/day.jpg in daylight. The optional landscape generator renders a PNG with Node 22.15+ using `node tools/landscape.cjs` or `node tools/landscape.cjs --day`.
-- Edit the profile and career timeline in sections.php. product.php renders project details using modules (Lucide icon, feature name, description), audience, role, overview and demo steps from js/projects.js. Extra gallery images follow the cover image.
+- Edit the profile and career timeline in pages/sections.php. pages/product.php renders project details using modules (Lucide icon, feature name, description), audience, role, overview and demo steps from pages/content/projects.json. Extra gallery images follow the cover image.
 
 ## Contact delivery
 
-Both forms use form.php, inquiry.php and delivery.php with PHPMailer. The recipient defaults to the public address from the earlier RokByte portfolio. Configure config.php through your hosting environment. Do not commit passwords.
+Home, Contact and Start a Project share pages/form.php, inquiry.php and delivery.php. Service links preselect the service on /start-project. Project links preselect a portfolio reference. The visitor's email is the Reply-To address.
+
+For local settings use config.local.php alongside config.php. This file is ignored by Git. On a new installation, create it with the following structure or use hosting environment variables, which take precedence. Keep credentials out of version control.
+
+```php
+<?php
+return [
+    'personal_email' => 'you@example.com',
+    'personal_image' => 'assets/projects/roky.webp',
+    'hero_image' => 'assets/roky-serious.webp',
+    'hero_image_light' => 'assets/roky-serious-light.webp',
+    'smtp' => [
+        'host' => 'smtp.gmail.com',
+        'port' => 587,
+        'encryption' => 'tls',
+        'username' => '',
+        'password' => '',
+    ],
+];
+```
 
 | Variable | Purpose |
 | --- | --- |
-| ROKBYTE_EMAIL | Recipient inbox |
+| ROKBYTE_EMAIL | Public email for direct links and fallback delivery |
+| ROKBYTE_PERSONAL_EMAIL | Private recipient for all forms. Blank uses the public email |
+| ROKBYTE_PERSONAL_IMAGE | Profile image on Home and About |
+| ROKBYTE_HERO_IMAGE | Dark Business Mode portrait |
+| ROKBYTE_HERO_IMAGE_LIGHT | Transparent light Business Mode portrait |
 | ROKBYTE_SENDER | Verified sending address for the SMTP account |
 | SMTP_HOST | Provider's SMTP server |
 | SMTP_PORT | 587 for STARTTLS or 465 for implicit TLS |
@@ -29,3 +52,11 @@ Both forms use form.php, inquiry.php and delivery.php with PHPMailer. The recipi
 An empty host uses PHP mail() and requires a working server mail transport. Restart PHP after changing environment settings. Test actual inbox delivery before publishing. A server accepting mail does not guarantee inbox delivery. Use HTTPS and server rate limiting in addition to the session cooldown, honeypot and form token.
 
 If deploying with Apache, keep the domain root set to this directory and disable directory listings. The canonical URLs assume https://rokbyte.com/.
+
+## Byte chat
+
+Set `chatbot_enabled` in config.php to `true` or `false`. Switching it off hides the right-hand chatbot and blocks chat.php, leaving the mode selector available.
+
+OpenRouter settings are in config.php under openrouter_api_key and openrouter_model. The key defaults to the OPENROUTER_API_KEY environment variable. For local use set openrouter_api_key in the ignored config.local.php. Keep real keys out of Git. Enable PHP cURL and HTTPS certificate verification. Byte uses openrouter/free only. No messages go to OpenRouter until someone asks a question. The greeting and mode switch run locally.
+
+The server sends the visitor's question, portfolio facts and up to three recent exchanges to OpenRouter. Successful AI conversations use the PHP session and lose context after 15 minutes of inactivity. Avoid submitting sensitive information. Without a key, cURL or a successful provider response, Byte uses the local portfolio guide. The chat endpoint accepts ten messages per minute per PHP session. Apply hosting-level request limits for public traffic.

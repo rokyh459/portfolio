@@ -21,7 +21,7 @@ function deliver(array $config, string $reply, string $message): bool
         $mail->CharSet = 'UTF-8';
         $sender = $config['sender'] ?: ($smtp['username'] ?: 'website@rokbyte.com');
         $mail->setFrom($sender, $config['name']);
-        $mail->addAddress($config['email']);
+        $mail->addAddress($config['personal_email'] ?: $config['email']);
         $mail->addReplyTo($reply);
         $mail->Subject = $config['subject'];
         $mail->Body = $message;

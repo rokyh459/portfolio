@@ -18,7 +18,7 @@
       else sessionStorage.removeItem(key);
     } catch {}
 
-    const light = !document.documentElement.classList.contains('dev') && (override ? !daytime : daytime);
+    const light = override ? !daytime : daytime;
     document.documentElement.classList.toggle('light', light);
     document.querySelector('#theme')?.setAttribute('aria-pressed', String(light));
     clearTimeout(timer);

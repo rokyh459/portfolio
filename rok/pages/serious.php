@@ -7,10 +7,12 @@
             <p>I build modern web applications, AI-powered tools and digital experiences that solve real-world problems.</p>
             <div class="ember-actions">
                 <a href="projects">View my work <?php icon('arrow-up-right') ?></a>
-                <a download href="assets/Roky-Hossain.pdf">Download resume <?php icon('download') ?></a>
             </div>
         </div>
-        <div class="ember-picture" role="img" aria-label="Roky Hossain in a black hoodie"></div>
+        <div class="ember-picture">
+            <img class="portrait-dark" src="<?=e($config['hero_image'])?>" alt="Roky Hossain">
+            <img class="portrait-light" src="<?=e($config['hero_image_light'])?>" alt="Roky Hossain">
+        </div>
         <a class="ember-chip ai" href="technologies"><?php icon('brain') ?>AI<br>Enthusiast<?php icon('arrow-up-right') ?></a>
         <a class="ember-chip full" href="services"><?php icon('code-xml') ?>Full Stack<br>Developer<?php icon('arrow-up-right') ?></a>
         <a class="ember-chip solve" href="about"><?php icon('braces') ?>Problem<br>Solver<?php icon('arrow-up-right') ?></a>
@@ -21,7 +23,6 @@
         <?php endforeach ?>
     </div>
     <div class="ember-base">
-        <a href="#selected"><?php icon('mouse') ?> Scroll to explore</a>
         <a href="technologies">Tech I work with <b>PHP</b><b>JS</b><b>SQL</b><b>TS</b><b>Rust</b><?php icon('ellipsis') ?></a>
     </div>
 </div>

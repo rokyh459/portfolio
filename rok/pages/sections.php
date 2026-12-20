@@ -1,5 +1,5 @@
 <?php
-function profile($full) {
+function profile($full, $image) {
     $heading = $full ? 'h1' : 'h2';
     $roles = [
         ['SpaGreen Creative','Software Developer','Mar 2025 – Present','I build and maintain Laravel features, tune performance and coordinate releases with the product team.'],
@@ -8,7 +8,7 @@ function profile($full) {
     ]; ?>
     <div class="profile">
         <figure class="photo">
-            <img loading="<?=$full?'eager':'lazy'?>" src="assets/projects/roky.webp" width="560" height="560" alt="Roky Hossain">
+            <img loading="<?=$full?'eager':'lazy'?>" src="<?=e($image)?>" width="560" height="560" alt="Roky Hossain">
             <figcaption><span>Roky Hossain</span><small><?php icon('map-pin') ?> Dhaka, Bangladesh</small></figcaption>
             <a href="contact" class="circle" aria-label="Contact Roky"><?php icon('arrow-up-right') ?></a>
         </figure>
@@ -59,7 +59,7 @@ function profile($full) {
 }
 
 function faqItems() {
-    return json_decode(file_get_contents(__DIR__.'/questions.json'), true, 512, JSON_THROW_ON_ERROR);
+    return portfolioContent('questions');
 }
 function questions($limit = null, $preview = false) {
     foreach (array_slice(faqItems(),0,$limit) as $i=>$entry):
