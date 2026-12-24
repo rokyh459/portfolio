@@ -1,28 +1,32 @@
 <?php if (!isset($projects)) exit; ?>
-<div class="dev-copy ember">
-    <div class="ember-stage">
-        <div class="ember-copy">
-            <div class="ember-label">Full stack developer &amp; AI enthusiast</div>
-            <h1>Building AI<br>solutions that<br><span>create real impact.</span></h1>
-            <p>I build modern web applications, AI-powered tools and digital experiences that solve real-world problems.</p>
-            <div class="ember-actions">
-                <a href="projects">View my work <?php icon('arrow-up-right') ?></a>
-            </div>
-        </div>
-        <div class="ember-picture">
-            <img class="portrait-dark" src="<?=e($config['hero_image'])?>" alt="Roky Hossain">
-            <img class="portrait-light" src="<?=e($config['hero_image_light'])?>" alt="Roky Hossain">
-        </div>
-        <a class="ember-chip ai" href="technologies"><?php icon('brain') ?>AI<br>Enthusiast<?php icon('arrow-up-right') ?></a>
-        <a class="ember-chip full" href="services"><?php icon('code-xml') ?>Full Stack<br>Developer<?php icon('arrow-up-right') ?></a>
-        <a class="ember-chip solve" href="about"><?php icon('braces') ?>Problem<br>Solver<?php icon('arrow-up-right') ?></a>
+<div class="dev-copy pro-hero">
+    <div class="pro-heading">
+        <a class="pro-pill" href="about"><i></i> RokByte <span>·</span> Developer since 2022</a>
+        <h1>Roky <span>Hossain</span></h1>
+        <div class="pro-role"><span>Full Stack</span> <span>Developer</span></div>
     </div>
-    <div class="ember-stats">
-        <?php foreach([['code-xml',count($projects),'Projects featured'],['circle-user-round',(date('Y')-2022).'+','Years experience'],['rocket','5+','Technologies'],['star','100%','Dedication']] as [$glyph,$value,$label]): ?>
-        <div><?php icon($glyph) ?><span><b><?=e($value)?></b><?=e($label)?></span></div>
-        <?php endforeach ?>
+    <div class="pro-stage">
+        <div class="pro-photo">
+            <img class="portrait-dark" width="1024" height="1536" src="<?=e($config['hero_image'])?>" alt="Roky Hossain">
+            <img class="portrait-light" width="1024" height="1536" src="<?=e($config['hero_image_light'])?>" alt="Roky Hossain">
+            <a class="pixel-pal" href="contact" aria-label="Say hi to Roky">
+                <span>Hi!</span>
+                <svg viewBox="0 0 16 17" aria-hidden="true" shape-rendering="crispEdges">
+                    <path fill="#ff650e" d="M5 1h6v3h2v4h3v3h-3v5h-2v-5H5v5H3v-5H0V8h3V4h2Z"/>
+                    <path fill="#18110e" d="M6 4h1v2H6zm3 0h1v2H9z"/>
+                </svg>
+            </a>
+        </div>
+        <a class="pro-pill pro-available" href="start-project"><i></i> Available for new projects</a>
+        <div class="pro-story">
+            <p>I build Laravel web apps and AI tools for businesses, from streaming platforms to customer support systems.</p>
+            <a href="projects">Explore my work <span>↗</span></a>
+        </div>
+        <a class="pro-proof" href="technologies"><strong aria-hidden="true">&lt;/&gt;</strong><span><b>Laravel, PHP &amp; Next.js</b>Explore my tech stack ↗</span></a>
+        <a class="pro-scroll" href="#selected">Scroll ↓</a>
+        <span class="pro-date">Portfolio ’22 — ’<?=date('y')?></span>
     </div>
-    <div class="ember-base">
-        <a href="technologies">Tech I work with <b>PHP</b><b>JS</b><b>SQL</b><b>TS</b><b>Rust</b><?php icon('ellipsis') ?></a>
+    <div class="pro-dock" role="navigation" aria-label="Portfolio shortcuts">
+        <a href="#top" aria-label="Home">RH.</a><a href="about">About</a><a href="#selected">Work</a><a href="services">Services</a><a href="contact">Contact ↗</a>
     </div>
 </div>

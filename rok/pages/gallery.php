@@ -20,7 +20,7 @@ $featured = array_values(array_filter($projects,fn($project)=>$project['featured
             <a class="spot-visual" href="<?=urlFor($project)?>" aria-label="View <?=e($project['title'])?>">
                 <div class="window">
                     <div class="chrome"><i></i><i></i><i></i><span><?=e($project['type'])?></span></div>
-                    <img src="<?=e($project['thumbnail'])?>" alt="<?=e($project['title'])?> product artwork" <?=$i?'loading="lazy"':'fetchpriority="high"'?>>
+                    <img width="590" height="300" src="<?=e($project['thumbnail'])?>" alt="<?=e($project['title'])?> product artwork" <?=$i?'loading="lazy"':'fetchpriority="high"'?>>
                 </div>
             </a>
         </article>

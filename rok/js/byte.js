@@ -15,10 +15,10 @@
   function style(dev) {
     root.classList.toggle('dev', dev);
     document.dispatchEvent(new Event('portfolio-mode'));
-    switcher.textContent = dev ? '☾  Switch to Chill Mode' : '</>  Switch to Business Mode';
+    switcher.textContent = dev ? '☾  Switch to Chill Mode' : '</>  Switch to Professional Mode';
     invite.querySelector('p').textContent = "Hey! 👋 I’m Roky Hossain. Are you enjoying " +
-      (dev ? 'Business Mode?' : 'Chill Mode?');
-    mode.textContent = dev ? 'Try Chill Mode 😎' : 'Try Business Mode 💼';
+      (dev ? 'Professional Mode?' : 'Chill Mode?');
+    mode.textContent = dev ? 'Try Chill Mode 😎' : 'Try Professional Mode 💼';
     switcher.hidden = false;
   }
 

@@ -3,6 +3,14 @@ const menu = document.querySelector('#menu');
 const nav = document.querySelector('nav');
 const progress = document.querySelector('#progress');
 
+const proTime = document.querySelector('#pro-time');
+if (proTime) {
+  const dhaka = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit'});
+  const update = () => { proTime.textContent = dhaka.format(new Date()); };
+  update();
+  setInterval(update,30000);
+}
+
 function refreshHeader() {
   header.classList.toggle('solid', scrollY > 12 || nav.classList.contains('open'));
   progress.style.width = 100 * scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) + '%';

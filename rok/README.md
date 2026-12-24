@@ -23,8 +23,8 @@ For local settings use config.local.php alongside config.php. This file is ignor
 return [
     'personal_email' => 'you@example.com',
     'personal_image' => 'assets/projects/roky.webp',
-    'hero_image' => 'assets/roky-serious.webp',
-    'hero_image_light' => 'assets/roky-serious-light.webp',
+    'hero_image' => 'assets/roky-portrait.webp',
+    'hero_image_light' => 'assets/roky-portrait.webp',
     'smtp' => [
         'host' => 'smtp.gmail.com',
         'port' => 587,
@@ -40,8 +40,8 @@ return [
 | ROKBYTE_EMAIL | Public email for direct links and fallback delivery |
 | ROKBYTE_PERSONAL_EMAIL | Private recipient for all forms. Blank uses the public email |
 | ROKBYTE_PERSONAL_IMAGE | Profile image on Home and About |
-| ROKBYTE_HERO_IMAGE | Dark Business Mode portrait |
-| ROKBYTE_HERO_IMAGE_LIGHT | Transparent light Business Mode portrait |
+| ROKBYTE_HERO_IMAGE | Dark Professional Mode portrait |
+| ROKBYTE_HERO_IMAGE_LIGHT | Transparent light Professional Mode portrait |
 | ROKBYTE_SENDER | Verified sending address for the SMTP account |
 | SMTP_HOST | Provider's SMTP server |
 | SMTP_PORT | 587 for STARTTLS or 465 for implicit TLS |
@@ -51,7 +51,16 @@ return [
 
 An empty host uses PHP mail() and requires a working server mail transport. Restart PHP after changing environment settings. Test actual inbox delivery before publishing. A server accepting mail does not guarantee inbox delivery. Use HTTPS and server rate limiting in addition to the session cooldown, honeypot and form token.
 
-If deploying with Apache, keep the domain root set to this directory and disable directory listings. The canonical URLs assume https://rokbyte.com/.
+If deploying with Apache, keep the domain root set to this directory and disable directory listings. Set site_url in config.php or ROKBYTE_SITE_URL to the public HTTPS origin (default https://rokbyte.com). Keep the trailing slash off.
+
+## Search launch checklist
+
+- Publish the site at the domain root with .htaccess. Redirect HTTP and alternate hostnames to the preferred HTTPS host using your hosting panel.
+- Apache routes /robots.txt and /sitemap.xml through index.php. If a CDN serves robots.txt directly, match its Sitemap line to the production domain.
+- Check the public sitemap, project links, images and a nonexistent URL (HTTP 404). Verify that pages/ and config.local.php are inaccessible directly.
+- Verify the domain in Google Search Console, submit sitemap.xml and inspect the home, about and project URLs. Test structured data on the production URLs with Google's Rich Results Test.
+- Check mobile performance with PageSpeed Insights. Monitor indexing and search queries in Search Console. Replace sample testimonials with approved client quotes before launch.
+- Edit page titles and structured data in pages/seo.php and descriptions in pages/site.php. Project pages and the sitemap read pages/content/projects.json.
 
 ## Byte chat
 

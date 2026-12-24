@@ -8,7 +8,7 @@ button,summary{cursor:pointer}
 button{border:none;background:none;font:inherit;padding:0}
 a:hover,button:hover,summary:hover{color:var(--accent)}
 svg{width:19px;height:19px;vertical-align:middle;stroke-width:1.7;flex:none}
-.wrap{width:min(86%,1260px);margin:auto}
+.wrap,.pro-hero{width:min(86%,1260px);margin:auto}
 .row,.actions,.brand,nav,.btn,.link,.circle,.eyebrow,.scroll,.footlinks,#filters,.tags,.service,.benefits div{display:flex;align-items:center;gap:12px}
 .row{justify-content:space-between}
 header{position:fixed;inset:0 0 auto;z-index:10;transition:background .25s}
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--line);padding:48px 0}
 @keyframes breathe{to{transform:scale(1.035)}}
 @keyframes drift{50%{transform:translateY(4px)}}
 @media(max-width:1060px){
-.wrap{width:91%}
+.wrap,.pro-hero{width:91%}
 .service .tags{display:none}
 .service svg:last-child{margin-left:auto}
 .hero:before{background-size:cover;background-position:65% center}
@@ -131,7 +131,7 @@ form{padding:24px}
 .intro p{max-width:390px}
 }
 @media(max-width:760px){
-.wrap{width:89%}
+.wrap,.pro-hero{width:89%}
 .brand{font-size:22px;gap:6px}
 .brand img{width:29px}
 .actions{gap:4px}

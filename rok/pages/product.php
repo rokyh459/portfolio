@@ -18,7 +18,7 @@
     </div>
     <div class="artwork">
         <a href="<?=e($item['thumbnail'])?>" data-enlarge aria-label="Enlarge <?=e($item['title'])?> artwork">
-            <img src="<?=e($item['thumbnail'])?>" alt="<?=e($item['title'])?> product artwork and features">
+            <img width="590" height="300" fetchpriority="high" src="<?=e($item['thumbnail'])?>" alt="<?=e($item['title'])?> product artwork and features">
             <span class="circle"><?php icon('expand') ?></span>
         </a>
     </div>
@@ -66,6 +66,6 @@
 </section>
 <?php endif ?>
 <a class="next-product" href="<?=urlFor($next)?>">
-<img src="<?=e($next['thumbnail'])?>" loading="lazy" alt=""><div><small>Next project</small><h3><?=e($next['title'])?></h3></div><span class="circle"><?php icon('arrow-up-right') ?></span>
+<img width="590" height="300" src="<?=e($next['thumbnail'])?>" loading="lazy" alt=""><div><small>Next project</small><h3><?=e($next['title'])?></h3></div><span class="circle"><?php icon('arrow-up-right') ?></span>
 </a>
 </div>

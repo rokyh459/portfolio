@@ -15,7 +15,7 @@ function profile($full, $image) {
         <div class="identity">
             <small class="kicker">About the developer</small>
             <<?=$heading?>>Hi, I'm <em>Roky.</em></<?=$heading?>>
-            <p>I'm the developer behind RokByte. I build Laravel products for people who run streaming services, teach online and help customers.</p>
+            <p>I’m Roky Hossain, the developer behind RokByte. I build Laravel products for people who run streaming services, teach online and help customers.</p>
             <p>I started in technical support. Today, I still approach a new feature by asking where someone gets stuck and what would make their next step easier.</p>
             <div class="skill-set" aria-label="Technologies and experience">
             <?php foreach ([

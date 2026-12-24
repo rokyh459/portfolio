@@ -205,12 +205,12 @@
   }
   function sync() {
     cancelAnimationFrame(frame);
-    if (visible && !document.hidden && !reduce.matches && !hero.classList.contains('paused')) {
+    if (visible && !document.documentElement.classList.contains("dev") && !document.hidden && !reduce.matches && !hero.classList.contains('paused')) {
       last=performance.now();
       frame=requestAnimationFrame(animate);
     }
   }
-  toggle.onclick=()=>{
+  if (toggle) toggle.onclick=()=>{
     const paused=hero.classList.toggle('paused');
     toggle.setAttribute('aria-pressed',paused);
     toggle.setAttribute('aria-label',paused?'Play animation':'Pause animation');
@@ -221,6 +221,7 @@
   resizeScene.observe(canvas);
   resizeScene.observe(hero);
   document.addEventListener('visibilitychange',sync);
+  document.addEventListener('portfolio-mode',sync);
   new MutationObserver(()=>{
     day=document.documentElement.classList.contains('light');
     draw();

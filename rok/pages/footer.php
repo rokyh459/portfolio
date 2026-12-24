@@ -5,7 +5,7 @@
         <div class="footer-intro">
             <?php brand() ?>
             <button id="style-switch" hidden></button>
-            <p>Full stack development from Dhaka, Bangladesh. Available for projects worldwide.</p>
+            <p>I’m a full stack developer based in Dhaka, Bangladesh. I work with clients worldwide.</p>
             <a class="link" href="mailto:<?=e($config['email'])?>"><?=e($config['email'])?> <?php icon('arrow-up-right') ?></a>
         </div>
         <div><small>Explore</small>
@@ -36,6 +36,6 @@
         </div>
     </div>
     <div class="footer-mark" aria-hidden="true">RokByte</div>
-    <div class="footer-end row"><span>© <?=date('Y')?> RokByte. All rights reserved.</span><a href="<?=isset($item)?urlFor($item):''?>#top">Back to top <?php icon('arrow-up') ?></a></div>
+    <div class="footer-end row"><span>© <?=date('Y')?> RokByte by Roky Hossain.</span><a href="<?=isset($item)?urlFor($item):''?>#top">Back to top <?php icon('arrow-up') ?></a></div>
 </div>
 </footer>

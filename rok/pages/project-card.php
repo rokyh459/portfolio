@@ -46,6 +46,6 @@ $shape = $art[$p['slug']] ?? 'M100 12 188 100 100 188 12 100Z M100 75 75 100 100
             <ul><?php foreach ($p['features'] as $feature): ?><li><?=e($feature)?></li><?php endforeach ?></ul>
             <?php tags($p['technologies']) ?>
         </details>
-        <div class="project-actions"><a href="<?=urlFor($p)?>">View project <?php icon('arrow-right') ?></a><?php links($p) ?></div>
+        <div class="project-actions"><a href="<?=urlFor($p)?>">View <?=e($p['title'])?> <?php icon('arrow-right') ?></a><?php links($p) ?></div>
     </div>
 </article>

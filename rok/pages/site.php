@@ -1,6 +1,7 @@
 <?php
 if (!defined('PORTFOLIO_ROOT')) exit;
 $config = require PORTFOLIO_ROOT.'/config.php';
+$siteUrl = rtrim($config['site_url'], '/').'/';
 require_once __DIR__.'/content.php';
 $content = portfolioContent('content');
 $projects = portfolioContent('projects');
@@ -9,12 +10,26 @@ $nav = ['index'=>'Home','projects'=>'Projects','services'=>'Services','technolog
 $root = rtrim(str_replace('\\','/',dirname($_SERVER['SCRIPT_NAME'])), '/').'/';
 function missingPage($root) {
     http_response_code(404);
+    header('X-Robots-Tag: noindex');
     echo str_replace('<head>', '<head><base href="'.e($root).'">', file_get_contents(__DIR__.'/404.html'));
     exit;
 }
 $request = explode('?', $_SERVER['REQUEST_URI'], 2)[0];
 $route = substr($request, strlen($root));
 $alias = preg_replace('~\.(php|html)$~', '', rtrim($route,'/'));
+if ($route === 'robots.txt') {
+    header('Content-Type: text/plain; charset=utf-8');
+    echo str_replace('https://rokbyte.com/', $siteUrl, file_get_contents(PORTFOLIO_ROOT.'/robots.txt'));
+    exit;
+}
+if ($route === 'sitemap.xml') {
+    header('Content-Type: application/xml; charset=utf-8');
+    $urls = ['', ...array_slice(array_keys($nav), 1), 'start-project', ...array_map(fn($p) => 'projects/'.rawurlencode($p['slug']), $projects)];
+    echo '<?xml version="1.0" encoding="UTF-8"?>', "\n", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', "\n";
+    foreach ($urls as $url) echo '<url><loc>', htmlspecialchars($siteUrl.$url, ENT_XML1, 'UTF-8'), "</loc></url>\n";
+    echo '</urlset>';
+    exit;
+}
 if ($route === '') {
     $page = 'index';
 } elseif (isset($nav[$alias]) || $alias === 'start-project') {
@@ -46,8 +61,9 @@ $options = [...array_column($content['services'],1), 'Other'];
 if (in_array($page, ['index','contact','start-project'], true)) require PORTFOLIO_ROOT.'/inquiry.php';
 function e($value) { return htmlspecialchars($value, ENT_QUOTES, 'UTF-8'); }
 function urlFor($p) { return 'projects/'.rawurlencode($p['slug']); }
+function asset($file) { return $file.'?v='.filemtime(PORTFOLIO_ROOT.'/'.$file); }
 function icon($name) { echo '<i aria-hidden="true" data-lucide="'.e($name).'"></i>'; }
-function brand() { ?><a class="brand" href="./"><img src="assets/icons/logo.svg?v=2" width="36" height="36" alt="">RokByte</a><?php }
+function brand() { ?><a class="brand" href="./"><img src="assets/icons/logo.svg?v=3" width="36" height="36" alt=""><span>RokByte<span class="brand-owner">by Roky Hossain</span></span></a><?php }
 function tags($items) { ?><div class="tags"><?php foreach($items as $tag): ?><span><?=e($tag)?></span><?php endforeach ?></div><?php }
 function links($p) {
     if (!$p['liveUrl'] && !empty($p['steps'])) echo '<a class="link" href="'.urlFor($p).'#walkthrough">Try walkthrough ↘</a>';
@@ -58,9 +74,19 @@ function cards($items, $home=false) {
     $heading = $home ? 'h3' : 'h2';
     foreach ($items as $p) require __DIR__.'/project-card.php';
 }
-$title = $item['title'] ?? ($page==='index' ? 'Full Stack Developer' : ($nav[$page] ?? 'Start a Project'));
-$description = $item['description'] ?? 'Explore RokByte’s full stack development work, custom web apps, e-commerce and SaaS services.';
-$path = $canonicalRoute;
+$descriptions = [
+    'index' => 'Explore Roky Hossain’s Laravel and PHP projects, from streaming platforms to learning management systems. Hire a full stack developer in Dhaka, Bangladesh.',
+    'projects' => 'Laravel projects by Roky Hossain, including streaming, online learning, CRM and help desk products, with demos and walkthroughs.',
+    'services' => 'Full stack services from Roky Hossain: custom web apps, SaaS platforms, e-commerce, APIs, databases, dashboards and maintenance.',
+    'technologies' => 'The frontend, backend, database and DevOps tools Roky Hossain works with, including Laravel, PHP, Next.js, TypeScript, Rust and MySQL.',
+    'about' => 'About Roky Hossain, a Laravel and full stack developer in Dhaka, Bangladesh: work experience, technical focus and education.',
+    'faq' => 'Answers about project types, pricing, timelines, remote work, handover and support when working with Roky Hossain.',
+    'contact' => 'Contact Roky Hossain, a full stack developer in Dhaka, Bangladesh, about your web project. Available worldwide.',
+    'start-project' => 'Request a quote from Roky Hossain. Share your project type, budget, timeline and requirements.',
+];
+$description = isset($item)
+    ? $item['title'].' — '.$item['description'].' See the features and Roky Hossain’s role.'
+    : $descriptions[$page];
 ?>
 <!doctype html>
 <html lang="en">
@@ -68,51 +94,44 @@ $path = $canonicalRoute;
 <?php if ($page==='project'): ?><base href="../"><?php endif ?>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?=e($title)?> — RokByte</title>
-<meta name="description" content="<?=e($description)?>">
-<link rel="canonical" href="https://rokbyte.com/<?=e($path)?>">
-<meta property="og:title" content="<?=e($title)?> — RokByte">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rokbyte.com/<?=e($path)?>">
-<meta property="og:description" content="<?=e($description)?>">
-<meta property="og:image" content="https://rokbyte.com/assets/sky.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg">
+<?php require __DIR__.'/seo.php' ?>
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="css/studio.css">
-<link rel="stylesheet" href="css/depth.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/depth.css')?>">
-<link rel="stylesheet" href="css/showcase.css">
-<link rel="stylesheet" href="css/profile.css">
-<link rel="stylesheet" href="css/layout.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/layout.css')?>">
+<link rel="stylesheet" href="<?=asset('css/studio.css')?>">
+<link rel="stylesheet" href="<?=asset('css/depth.css')?>">
+<link rel="stylesheet" href="<?=asset('css/showcase.css')?>">
+<link rel="stylesheet" href="<?=asset('css/profile.css')?>">
+<link rel="stylesheet" href="<?=asset('css/layout.css')?>">
 <?php if ($page === 'projects'): ?>
-<link rel="stylesheet" href="css/gallery.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/gallery.css')?>">
-<script defer src="js/gallery.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/gallery.js')?>"></script>
+<link rel="stylesheet" href="<?=asset('css/gallery.css')?>">
+<script defer src="<?=asset('js/gallery.js')?>"></script>
 <?php endif ?>
 <?php if ($page === 'services'): ?>
-<link rel="stylesheet" href="css/services.css">
-<script defer src="js/services.js"></script>
+<link rel="stylesheet" href="<?=asset('css/services.css')?>">
+<script defer src="<?=asset('js/services.js')?>"></script>
 <?php endif ?>
-<link rel="stylesheet" href="css/lakeside.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/lakeside.css')?>">
-<link rel="stylesheet" href="css/horizon.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/horizon.css')?>">
-<link rel="stylesheet" href="css/identity.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/identity.css')?>">
+<link rel="stylesheet" href="<?=asset('css/lakeside.css')?>">
+<link rel="stylesheet" href="<?=asset('css/horizon.css')?>">
+<link rel="stylesheet" href="<?=asset('css/identity.css')?>">
 <?php if ($page === 'technologies'): ?>
-<link rel="stylesheet" href="css/technology.css">
-<script defer src="js/technology.js"></script>
+<link rel="stylesheet" href="<?=asset('css/technology.css')?>">
+<script defer src="<?=asset('js/technology.js')?>"></script>
 <?php endif ?>
-<link rel="stylesheet" href="css/byte.css?v=<?=filemtime(PORTFOLIO_ROOT.'/css/byte.css')?>">
+<link rel="stylesheet" href="<?=asset('css/byte.css')?>">
 <script>try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}</script>
-<script defer src="js/byte.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/byte.js')?>"></script>
-<script defer src="js/faq.js"></script>
-<script defer src="js/profile.js"></script>
-<script defer src="js/depth.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/depth.js')?>"></script>
-<script src="js/theme.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/theme.js')?>"></script>
+<script defer src="<?=asset('js/byte.js')?>"></script>
+<script defer src="<?=asset('js/faq.js')?>"></script>
+<script defer src="<?=asset('js/profile.js')?>"></script>
+<script defer src="<?=asset('js/depth.js')?>"></script>
+<script src="<?=asset('js/theme.js')?>"></script>
 <script defer src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script defer src="js/studio.js?v=<?=filemtime(PORTFOLIO_ROOT.'/js/studio.js')?>"></script>
+<script defer src="<?=asset('js/studio.js')?>"></script>
 </head>
 <body id="top" class="<?=e($page)?>">
 <header><div class="wrap row">
-<?php brand() ?><a class="dev-copy serious-brand" href="./"><img src="assets/icons/logo.svg" alt="" width="40" height="40"> Roky Hossain</a>
+<?php brand() ?>
+<div class="dev-copy pro-status"><i></i> Available for new projects <span>Dhaka <time id="pro-time"><?=gmdate('H:i',time()+21600)?></time> GMT+6</span></div>
 <nav id="nav"><?php foreach($nav as $path=>$label): ?>
 <a href="<?=$path==="index"?"./":$path?>" <?=($page==='project'?'projects':$page)===$path?'aria-current="page"':''?>><?=$label?></a>
 <?php endforeach ?></nav>

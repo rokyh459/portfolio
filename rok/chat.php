@@ -2,6 +2,7 @@
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex');
 function respond(string $text, string $source = 'guide', int $status = 200): never {
     http_response_code($status);
     echo json_encode(['reply'=>$text,'source'=>$source], JSON_INVALID_UTF8_SUBSTITUTE);
@@ -32,7 +33,7 @@ $projects = portfolioContent('projects');
 $faq = portfolioContent('questions');
 $services = array_column(portfolioContent('content')['services'], 1);
 $work = array_column($projects, 'description', 'title');
-$bio = 'Roky Hossain is a full stack developer in Dhaka, Bangladesh. He works with Laravel, PHP, Next.js, TypeScript, Node.js, Rust and MySQL.';
+$bio = 'RokByte is the personal portfolio of Roky Hossain, a full stack developer in Dhaka, Bangladesh. He works with Laravel, PHP, Next.js, TypeScript, Node.js, Rust and MySQL.';
 $key = trim($config['openrouter_api_key']);
 if ($key !== '' && function_exists('curl_init')) {
     $portfolio = [];
@@ -44,6 +45,7 @@ if ($key !== '' && function_exists('curl_init')) {
     $facts = json_encode(compact('bio','services','portfolio','faq'), JSON_UNESCAPED_UNICODE);
     $system = "You are Byte, Roky Hossain’s portfolio assistant. Reply in the visitor’s language, including Bangla or Banglish. Use only the following public facts about Roky, his projects, services and hiring. Keep replies under 70 words, plain text. Ask one relevant follow-up when helpful. Refer visitors to Request a quote for estimates. Never invent prices, commitments or links, solicit secrets or claim to have sent anything. Redirect unrelated requests to the portfolio. Facts: ".$facts;
     $user = ['role'=>'user','content'=>$text];
+    $started = microtime(true);
     $ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
     // Wamp's OpenSSL build may have no configured CA bundle.
     if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA') && !ini_get('curl.cainfo')) {
@@ -54,11 +56,18 @@ if ($key !== '' && function_exists('curl_init')) {
         CURLOPT_CONNECTTIMEOUT=>6, CURLOPT_TIMEOUT=>35,
         CURLOPT_HTTPHEADER=>['Content-Type: application/json','Authorization: Bearer '.$key],
         CURLOPT_POSTFIELDS=>json_encode([
-            'model'=>$config['openrouter_model'], 'max_tokens'=>900,
+            'model'=>$config['openrouter_model'], 'max_tokens'=>2000, 'reasoning'=>['effort'=>'low'],
             'messages'=>[['role'=>'system','content'=>$system], ...$history, $user]
         ])
     ]);
     $response = curl_exec($ch);
+    // Free models sometimes return an empty message. Retry once within the same 35-second limit.
+    $left = 35 - (int)ceil(microtime(true) - $started);
+    if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200 && $left >= 5
+        && trim((string)(json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? '')) === '') {
+        curl_setopt($ch, CURLOPT_TIMEOUT, $left);
+        $response = curl_exec($ch);
+    }
     $output = json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? null;
     if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200 && is_string($output) && trim($output) !== '') {
         session_start();

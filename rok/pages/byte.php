@@ -36,7 +36,7 @@ $bypassCache = preg_match('/(?:^|,)\s*no-cache\s*(?:,|$)/i', $_SERVER['HTTP_CACH
       <button type="button" class="hide-byte" aria-label="Minimize chat">×</button>
     </div>
     <div id="byte-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0">
-      <div id="greeting"><span class="byte-salutation"></span> I’m Byte, Roky’s assistant. What would you like to build?</div>
+      <div id="greeting"><span class="byte-salutation"></span> I’m Byte, Roky Hossain’s assistant at RokByte. What would you like to build?</div>
     </div>
     <div class="choices">
       <button type="button">Services</button><button type="button">Projects</button><button type="button">Pricing</button>

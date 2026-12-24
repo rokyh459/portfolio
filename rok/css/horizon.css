@@ -155,7 +155,15 @@ body .gallery-title h1,body .catalog-heading h1,.inner>h1{font-weight:550}
   background:#050b20aa;filter:blur(20px)
 }
 @media(max-width:760px){
-  .index .hero:after{background-image:linear-gradient(#050817 51%,transparent 69%,transparent 90%,#060a15)}
+  /* Blend just the foreground into the page, below the lake. */
+  html:not(.dev) .index .hero{
+    box-shadow:none;
+    --mist:linear-gradient(to top,transparent,#0009 12px,#000 26px);
+    -webkit-mask-image:var(--mist);
+    mask-image:var(--mist)
+  }
+  .index .hero:after{background-image:linear-gradient(#050817 51%,transparent 69%)}
+  .light .index .hero:after{background-image:linear-gradient(#edf7ff 52%,#edf7ffce 59%,transparent 68%)}
   .collection-grid{grid-template-columns:minmax(0,1fr);gap:24px}
   .cover-label :is(h2,h3),.inner .cover-label h2{font-size:clamp(28px,7.7vw,54px)}
   .project-info p{min-height:0}

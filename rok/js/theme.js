@@ -1,6 +1,7 @@
 (() => {
   const key = 'rokThemeOverride';
-  let override, timer;
+  let override, timer, professionalLight = true;
+  try { professionalLight = localStorage.rokProfessionalTheme !== 'dark'; } catch {}
   try { override = sessionStorage.getItem(key); } catch {}
 
   function refresh(toggle = false) {
@@ -12,13 +13,17 @@
     end.setHours(hour < 6 ? 6 : daytime ? 18 : 30, 0, 0, 0);
     const period = String(end.getTime());
     if (override && override !== period) override = null;
-    if (toggle) override = override ? null : period;
+    const professional = document.documentElement.classList.contains('dev');
+    if (toggle && professional) {
+      professionalLight = !professionalLight;
+      try { localStorage.rokProfessionalTheme = professionalLight ? 'light' : 'dark'; } catch {}
+    } else if (toggle) override = override ? null : period;
     try {
       if (override) sessionStorage.setItem(key, override);
       else sessionStorage.removeItem(key);
     } catch {}
 
-    const light = override ? !daytime : daytime;
+    const light = professional ? professionalLight : (override ? !daytime : daytime);
     document.documentElement.classList.toggle('light', light);
     document.querySelector('#theme')?.setAttribute('aria-pressed', String(light));
     clearTimeout(timer);

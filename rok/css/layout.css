@@ -57,7 +57,7 @@
 :where(h1,h2,h3,p,dd,.tags span,blockquote){overflow-wrap:anywhere}
 form :is(select,input,textarea){min-width:0;max-width:100%}
 @media(min-width:1750px){
-.wrap{width:min(80%,1510px)}
+.wrap,.pro-hero{width:min(80%,1510px)}
 .hero .wrap{min-height:min(49vw,1000px)}
 .sky{max-width:2100px;margin:auto;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .footer-mark{font-size:min(19vw,350px)}
@@ -103,7 +103,7 @@ form :is(select,input,textarea){font-size:16px}
 .answers summary{gap:10px}
 }
 @media(max-width:380px){
-.wrap{width:92%}
+.wrap,.pro-hero{width:92%}
 #menu,#theme{width:32px}
 header .btn{padding:0 10px}
 header .brand{font-size:20px}

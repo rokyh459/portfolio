@@ -4,12 +4,10 @@
 <div class="eyebrow"><b></b> Available for projects</div>
 <h1><span class="lake-copy">Full Stack<br><em>Developer.</em></span></h1>
 
-<p class="lake-copy">I build fast, thoughtful web applications and digital products that make complex work feel simple.</p>
+<p class="lake-copy">I’m Roky Hossain. I build Laravel web apps for online learning, video streaming and customer support. I’m based in Dhaka, Bangladesh.</p>
 <div class="actions"><a class="btn" href="projects">Explore Projects <?php icon('arrow-down-right') ?></a>
 <a class="btn outline" href="start-project">Start a Project <?php icon('arrow-up-right') ?></a></div>
 </div>
-<a href="#selected" class="scroll"><?php icon('arrow-down') ?> Scroll to explore</a>
-<button id="motion" class="circle" aria-label="Pause animation" aria-pressed="false"><?php icon('pause') ?></button>
 </div>
 <?php require __DIR__.'/boat.php'; require __DIR__.'/serious.php' ?>
 </section>

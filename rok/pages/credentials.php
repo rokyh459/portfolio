@@ -63,7 +63,7 @@ $reasons = [
 </section>
 <section class="reasons">
     <small class="kicker">Working together</small>
-    <h2>Why choose <em>RokByte?</em></h2>
+    <h2>Why work <em>with me?</em></h2>
     <div class="reason-grid">
     <?php foreach ($content['benefits'] as $i=>$title): [$symbol,$copy]=$reasons[$i]; ?>
         <article style="--tone:<?=$studies[$i%3][2]?>">

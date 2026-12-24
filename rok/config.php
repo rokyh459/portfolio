@@ -1,5 +1,6 @@
 <?php
 $config = [
+    'site_url' => getenv('ROKBYTE_SITE_URL') ?: 'https://rokbyte.com',
     'chatbot_enabled' => true, // false disables the chat widget and API
     // OpenRouter chat. Keep real keys out of Git.
     'openrouter_api_key' => '',
@@ -12,8 +13,8 @@ $config = [
     'sender' => '',
     'personal_email' => '',
     'personal_image' => 'assets/projects/roky.webp',
-    'hero_image' => 'assets/roky-serious.webp',
-    'hero_image_light' => 'assets/roky-serious-light.webp',
+    'hero_image' => 'assets/roky-portrait.webp',
+    'hero_image_light' => 'assets/roky-portrait.webp',
     // Empty host uses PHP mail(). Use tls with 587 or ssl with 465.
     'smtp' => [
         'host' => 'smtp.gmail.com',
