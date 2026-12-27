@@ -39,26 +39,43 @@ $bypassCache = preg_match('/(?:^|,)\s*no-cache\s*(?:,|$)/i', $_SERVER['HTTP_CACH
   <?php byteRobot('mode') ?>
 </aside>
 <?php if ($config['chatbot_enabled'] !== true) return; ?>
-<aside id="byte" hidden aria-label="Byte, portfolio assistant">
+<aside id="byte" hidden aria-label="Byte, portfolio assistant" data-page="<?=e(isset($item) ? $item['slug'] : $page)?>" data-whatsapp="<?=e($config['profiles']['WhatsApp'])?>">
   <div class="speech" id="byte-panel" hidden>
-    <div class="byte-head"><strong>Byte</strong> · Portfolio assistant
-      <button type="button" class="hide-byte" aria-label="Minimize chat">×</button>
+    <div class="byte-head">
+      <?php byteRobot('head') ?>
+      <div class="byte-name"><strong>Byte</strong><span id="byte-status">Roky’s AI assistant</span></div>
+      <button type="button" class="byte-tool" id="byte-new" aria-label="Start a new chat" title="New chat" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M18.400 3.600a2 2 0 0 1 2.900 2.900L13 14.700 9 16l1.200-4Z"/></svg></button>
+      <button type="button" class="byte-tool" id="byte-size" aria-label="Larger chat" title="Larger chat" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+      <button type="button" class="byte-tool" id="byte-close" aria-label="Minimize chat" title="Minimize"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
-    <div id="byte-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0">
-      <div id="greeting"><span class="byte-salutation"></span> I’m Byte, Roky Hossain’s assistant at RokByte. Ask me about his work, services or your project idea.</div>
+    <div class="byte-body">
+      <div id="byte-log" role="log" aria-label="Conversation" aria-live="polite" tabindex="0">
+        <div id="greeting">
+          <p class="byte-salutation"></p>
+          <p>I’m Byte. Ask about Roky’s work or your own project, in English, <span lang="bn">বাংলা</span> or Banglish.</p>
+          <div class="byte-starters">
+            <button type="button" data-brief>Can you help me plan my project?</button>
+            <?php if (isset($item)): ?><button type="button" data-ask>What can <?=e($item['title'])?> do?</button><?php endif ?>
+            <button type="button" data-ask>Which projects has Roky built?</button>
+            <button type="button" data-ask>How does pricing work?</button>
+            <?php if (!isset($item)): ?><button type="button" data-ask>How long does a project take?</button><?php endif ?>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="byte-latest" aria-label="Go to the latest message" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
     </div>
-    <div class="choices">
-      <button type="button">Services</button><button type="button">Projects</button><button type="button">Pricing</button><button type="button">Talk to Roky</button>
-    </div>
-    <div class="byte-links"><a href="start-project">Request a quote ↗</a><?php if ($config['profiles']['WhatsApp']): ?><a href="<?=e($config['profiles']['WhatsApp'])?>" target="_blank" rel="noopener">WhatsApp Roky ↗</a><?php endif ?></div>
-    <template id="byte-whatsapp"><a class="byte-whatsapp" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.200A9 9 0 1 0 12 3Z"/><path d="M8.6 8.200c-.4 3.600 3.600 7.600 7.200 7.200l.6-1.900-2.200-1.100-1 1c-1.100-.5-2.100-1.500-2.600-2.600l1-1-1.100-2.200Z"/></svg>
-      Message Roky on WhatsApp</a></template>
     <form id="byte-form" method="post" action="chat.php">
-      <input name="message" aria-label="Message Byte" placeholder="Ask Byte…" required maxlength="600" autocomplete="off">
-      <button aria-label="Send message">↑</button>
+      <textarea name="message" rows="1" aria-label="Message Byte" placeholder="Ask Byte…" required maxlength="600" autocomplete="off" enterkeyhint="send"></textarea>
+      <span id="byte-count" hidden></span>
+      <button id="byte-send" aria-label="Send message">
+        <svg class="send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+      </button>
     </form>
-    <div class="byte-note">AI replies use OpenRouter. Please leave out private details.</div>
+    <div class="byte-note">AI answers use OpenRouter and can be wrong. Leave out private details.<?php if ($config['profiles']['WhatsApp']): ?> <a href="<?=e($config['profiles']['WhatsApp'])?>" target="_blank" rel="noopener">WhatsApp Roky</a><?php endif ?></div>
+    <template id="byte-whatsapp"><a class="byte-whatsapp" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.700 13.600L3 21l4.500-1.200A9 9 0 1 0 12 3Z"/><path d="M8.600 8.200c-.4 3.600 3.600 7.600 7.200 7.200l.6-1.900-2.200-1.100-1 1c-1.100-.5-2.100-1.500-2.600-2.600l1-1-1.100-2.200Z"/></svg>
+      Message Roky on WhatsApp</a></template>
   </div>
   <button type="button" class="byte-launch" aria-controls="byte-panel" aria-label="Chat with Byte" aria-expanded="false">
   <span class="byte-hello byte-salutation"></span>

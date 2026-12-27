@@ -22,38 +22,8 @@
 .buddy :is(.smile,.bot-shine){fill:none;stroke-linecap:round}
 .buddy .smile{stroke:var(--signal);stroke-width:2.6}
 .buddy .bot-shine{stroke:#fff;stroke-opacity:.2;stroke-width:3}
-.speech{
- color:var(--ink);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 45%),var(--glass);backdrop-filter:blur(24px);
- border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;transform-origin:bottom right;box-shadow:0 16px 54px #03092540;
- animation:byteEnter .32s ease-out both;position:relative;pointer-events:auto;padding:17px;
- max-height:calc(100dvh - var(--bottom) - 106px);overflow:auto;overscroll-behavior:contain
-}
-.byte-head{font-size:13px;color:var(--muted);padding-right:26px}
-.byte-head strong{font-size:17px;color:var(--ink)}
 .hide-byte{position:absolute;right:7px;top:9px;font-size:24px;width:38px;height:38px}
-#byte-log{max-height:min(32dvh,290px);overflow:auto;overscroll-behavior:contain;margin:14px 0;overflow-wrap:anywhere;font-size:15px}
-#byte-log>div{white-space:pre-wrap}
-#byte-log>div+div{margin-top:12px}
-#byte-log .visitor{background:var(--accent);color:var(--bg);padding:8px 12px;border-radius:14px 14px 3px 14px;width:fit-content;max-width:89%;margin-left:auto}
-#byte-log :is(.guide,.ai-reply)::before{display:block;color:var(--accent);font-size:12px;font-weight:700}
-#byte-log .guide::before{content:'Byte'}
-#byte-log .ai-reply::before{content:'Byte · AI'}
-.byte-whatsapp{
- display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px;padding:11px 14px;border-radius:14px;white-space:normal;
- background:#25d366;color:#04240f;font-size:14px;font-weight:700
-}
-.byte-whatsapp:hover{background:#3ee07b}
-.byte-whatsapp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.byte-whatsapp svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
-.byte-whatsapp path+path{fill:currentColor;stroke:none}
-.pending,.byte-note{color:var(--muted)}
-.choices,.byte-links,#byte-form{display:flex;gap:6px;align-items:center}
-.choices{flex-wrap:wrap}
-.choices button,#style-switch{border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px;font-weight:600}
-.choices button{font-size:13px;padding:7px 11px;border-radius:20px;background:var(--panel)}
-.choices button:hover{border-color:var(--accent)}
-.byte-links{justify-content:space-between;margin:12px 0;font-size:13px;font-weight:650;color:var(--accent)}
-.byte-links a:hover{text-decoration:underline}
+#style-switch{border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px;font-weight:600}
 #mode-invite{
  position:fixed;z-index:29;left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
  width:min(336px,calc(100vw - 28px));transform-origin:bottom left;
@@ -81,12 +51,6 @@
 @media(max-width:760px){
  #mode-invite{bottom:calc(132px + env(safe-area-inset-bottom));--available:calc(100dvh - 152px - env(safe-area-inset-bottom))}
 }
-#byte-form{border-radius:14px;padding:5px;background:var(--bg)}
-#byte-form:focus-within{border-color:var(--accent)}
-#byte-form input{background:none;margin:0;min-width:0;font-size:16px;padding:6px 8px;border:0;outline:none}
-#byte-form button{background:var(--accent);color:var(--bg);font-size:22px;border-radius:10px;width:38px;height:38px;flex:none}
-#byte button:disabled{opacity:.55;cursor:wait}
-.byte-note{font-size:11px;line-height:1.45;margin-top:9px}
 .byte-launch{display:flex;align-items:center;gap:6px;margin:0 6px 0 auto;pointer-events:auto;padding:0;border-radius:24px}
 .byte-launch[aria-expanded=false]{--buddy-size:clamp(100px,10vw,120px)}
 .byte-launch[aria-expanded=false] .buddy{width:var(--buddy-size);height:auto;flex:none}
@@ -102,7 +66,7 @@
 .byte-launch:hover .byte-hello{border-color:var(--accent)}
 .dev .byte-hello{background:#111;color:#fff;border-color:#ffffff24;backdrop-filter:none}
 .dev .byte-launch:hover .byte-hello{border-color:#ff6a1c}
-.byte-launch[aria-expanded=true] .byte-hello{display:none}
+.byte-launch[aria-expanded=true]{display:none}
 #style-switch{display:block;margin-top:18px;color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
  /* The new look dissolves over the old one, so the page never dips to blank. */
@@ -118,8 +82,7 @@
 .arm{transform-origin:84px 94px;animation:waveBot 6s 1.2s ease-in-out infinite}
 .eyes{transform-origin:55px 47px;animation:blinkBot 4s infinite}
 
-#byte[hidden],#byte .choices[hidden]{display:none}
-#byte .buddy{animation:runIn .95s cubic-bezier(.25,.55,.4,1) both}
+#byte .byte-launch .buddy{animation:runIn .95s cubic-bezier(.25,.55,.4,1) both}
 @keyframes runIn{
  from{transform:translateX(160px) rotate(-12deg)}
  78%{transform:translateX(-7px) rotate(6deg)}
@@ -131,7 +94,7 @@
 @keyframes groundBot{50%{transform:scaleX(.8);opacity:.65}}
 @keyframes waveBot{0%,26%,100%{transform:none}5%,15%{transform:translateY(-9px) rotate(26deg)}10%,20%{transform:translateY(-9px) rotate(-6deg)}}
 @keyframes blinkBot{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-@media(max-height:450px){.buddy{width:54px;height:58px}.speech{max-height:calc(100dvh - var(--bottom) - 74px);padding:14px}.choices{margin-top:8px}.choices button{padding:7px}}
+@media(max-height:450px){.buddy{width:54px;height:58px}}
 
 /* Developer workspace */
 .dev-copy{display:none}

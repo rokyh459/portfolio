@@ -7,6 +7,10 @@ function respond(string $text, string $source = 'guide', int $status = 200, bool
     global $config, $questions;
     http_response_code($status);
     $reply = ['reply'=>$text,'source'=>$source];
+    if ($source !== 'error' && isset($questions)) {
+        $reply['projects'] = byteCards($text);
+        $reply['next'] = byteSuggestions($questions);
+    }
     $link = $config['profiles']['WhatsApp'] ?? '';
     if ($whatsapp && $link !== '') {
         // The visitor reviews and sends this message; nothing is sent from here.
@@ -26,7 +30,14 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_BYTE_CHAT'] ?? ''
     respond('Open the chat on the portfolio to ask a question.', 'error', 403);
 }
 $data = json_decode(file_get_contents('php://input', false, null, 0, 4097), true);
+if (is_array($data) && ($data['reset'] ?? null) === true) {
+    // A new chat forgets the earlier questions but keeps the rate limit.
+    session_start();
+    unset($_SESSION['byte_chat'], $_SESSION['byte_last']);
+    respond('', 'reset');
+}
 $text = is_string($data['message'] ?? null) ? trim($data['message']) : '';
+$viewing = is_string($data['page'] ?? null) ? $data['page'] : '';
 if (!preg_match('/^.{1,600}$/usD', $text)) respond('Please send 1–600 characters.', 'error', 400);
 
 session_start();
@@ -76,7 +87,7 @@ if ($key !== '' && function_exists('curl_init')) {
         }
         curl_setopt_array($ch, [CURLOPT_TIMEOUT=>$left, CURLOPT_POSTFIELDS=>json_encode([
             'models'=>$models, 'max_tokens'=>2000, 'reasoning'=>['effort'=>'low'],
-            'messages'=>[['role'=>'system','content'=>bytePrompt()], ...$history, $user]
+            'messages'=>[['role'=>'system','content'=>bytePrompt($viewing)], ...$history, $user]
         ])]);
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
@@ -87,8 +98,9 @@ if ($key !== '' && function_exists('curl_init')) {
     $output = json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? null;
     if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200 && is_string($output) && trim($output) !== '') {
         $offer = preg_match('/\[\s*WHATSAPP\s*\]|whats\s?app|হোয়াটস/iu', $output) === 1;
-        // Remove the hand-over token and any markdown the model adds anyway.
-        $output = trim(preg_replace(['/\[\s*WHATSAPP\s*\]/i','/\*\*|__|^#+\s*/m'], '', $output));
+        // Remove the hand-over token and markdown the chat does not display. It does show lists and **bold**.
+        $output = trim(preg_replace(['/\[\s*WHATSAPP\s*\]/i','/__|`|^#+\s*/m'], '', $output));
+        $output = trim(preg_replace('~\s*\(\s*https?://[^\s)]+\s*\)~i', '', $output));
         if ($output !== '') answer($output, 'ai', $offer);
     }
     error_log(sprintf('Byte: OpenRouter returned no reply (HTTP %d, cURL %d).',

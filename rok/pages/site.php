@@ -119,6 +119,10 @@ $description = isset($item)
 <script defer src="<?=asset('js/technology.js')?>"></script>
 <?php endif ?>
 <link rel="stylesheet" href="<?=asset('css/byte.css')?>">
+<?php if ($config['chatbot_enabled'] === true): ?>
+<link rel="stylesheet" href="<?=asset('css/chat.css')?>">
+<script defer src="<?=asset('js/chat.js')?>"></script>
+<?php endif ?>
 <script>
 try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}
 // Finish the fade when a mode change on another page brought the visitor here.
