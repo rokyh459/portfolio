@@ -10,10 +10,14 @@ $phases = [
     ['heart-pulse','After launch, I investigate issues, review performance and prioritize improvements based on feedback. We agree on the support schedule that fits your team.','An ongoing maintenance and update plan'],
 ];
 ?>
-<div class="catalog-heading">
-    <small class="kicker">Capabilities</small>
-    <h1>Development <em>Services</em></h1>
-    <a class="link" href="#process">How I work <?php icon('arrow-down') ?></a>
+<div class="page-intro">
+    <div>
+        <small class="kicker">Capabilities</small>
+        <h1>Development <em>Services</em></h1>
+        <p>From the first idea to a live product, I design, build and maintain web applications around the way your business works.</p>
+        <a class="link" href="#process">How I work <?php icon('arrow-down') ?></a>
+    </div>
+    <?php require __DIR__.'/service-hero.php' ?>
 </div>
 <div class="catalog">
 <?php foreach($content['services'] as $i=>[$symbol,$title,$copy,$features]): ?>

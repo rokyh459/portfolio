@@ -49,7 +49,13 @@
  #mode-invite{animation:byteEnter .32s ease-out both}
 }
 @media(max-width:760px){
- #mode-invite{bottom:calc(132px + env(safe-area-inset-bottom));--available:calc(100dvh - 152px - env(safe-area-inset-bottom))}
+ /* On phones the question takes Byte's place at the bottom of the screen until it is answered. */
+ #mode-invite{
+  left:14px;right:14px;width:auto;max-width:420px;margin-inline:auto;transform-origin:bottom;
+  bottom:calc(14px + env(safe-area-inset-bottom));--robot-height:0px;--available:calc(100dvh - 34px - env(safe-area-inset-bottom))
+ }
+ #mode-invite .buddy{display:none}
+ #mode-invite:not([hidden])~#byte{visibility:hidden}
 }
 .byte-launch{display:flex;align-items:center;gap:6px;margin:0 6px 0 auto;pointer-events:auto;padding:0;border-radius:24px}
 .byte-launch[aria-expanded=false]{--buddy-size:clamp(100px,10vw,120px)}
@@ -328,7 +334,7 @@ html.dev .site-footer{padding-bottom:78px}
  .dev #mode-invite{bottom:calc(84px + env(safe-area-inset-bottom));--available:calc(100dvh - 104px - env(safe-area-inset-bottom))}
 }
 @media(max-width:760px){
- .dev #mode-invite{bottom:calc(198px + env(safe-area-inset-bottom));--available:calc(100dvh - 218px - env(safe-area-inset-bottom))}
+ .dev #mode-invite{bottom:calc(76px + env(safe-area-inset-bottom));--available:calc(100dvh - 96px - env(safe-area-inset-bottom))}
  .dev .pro-dock{gap:0}
  .pro-dock a{font-size:13px;padding:10px 12px}
  .dev body:has(:is(input,select,textarea):focus) .pro-dock{display:none}

@@ -114,6 +114,9 @@ $description = isset($item)
 <link rel="stylesheet" href="<?=asset('css/lakeside.css')?>">
 <link rel="stylesheet" href="<?=asset('css/horizon.css')?>">
 <link rel="stylesheet" href="<?=asset('css/identity.css')?>">
+<?php if (in_array($page, ['services','technologies'], true)): ?>
+<link rel="stylesheet" href="<?=asset('css/intro.css')?>">
+<?php endif ?>
 <?php if ($page === 'technologies'): ?>
 <link rel="stylesheet" href="<?=asset('css/technology.css')?>">
 <script defer src="<?=asset('js/technology.js')?>"></script>

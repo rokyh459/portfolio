@@ -37,7 +37,7 @@ main:before{
   background-size:177px 187px,253px 231px;background-position:21px 9px,91px 80px
 }
 .light main:before{opacity:.15;background-image:radial-gradient(ellipse 46% 12% at 22% 55%,white,transparent);background-size:100% 580px}
-body:not(.index) .inner>h1 em,.catalog-heading em,.gallery-title em,.index main>.section h2 em,.site-footer em{color:var(--sky-color)}
+body:not(.index) .inner>h1 em,.gallery-title em,.index main>.section h2 em,.site-footer em{color:var(--sky-color)}
 .index .hero:after{background-image:linear-gradient(90deg,#040615b0,transparent 65%),linear-gradient(transparent 80%,var(--bg) 104%)}
 .light .index .hero:after{background-image:linear-gradient(90deg,#eef8ffff,#edf7ffed 26%,#eff9ffb8 42%,transparent 65%),linear-gradient(#e5f4ffb0,transparent 23%,transparent 83%,#f3f9ff)}
 :is(.education,.project-tile,.stack article,.answers .question,.contact-grid form,.focus-grid article){

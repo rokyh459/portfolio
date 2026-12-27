@@ -5,7 +5,7 @@ $tools = portfolioContent('tools');
 $colors = ['#70dfff','#9c9aff','#ca8fff','#71e5bb'];
 $symbols = ['panels-top-left','braces','database','terminal'];
 ?>
-<div class="tech-intro">
+<div class="page-intro">
     <div>
         <small class="kicker">Developer toolkit</small>
         <h1>Technology <em>Stack</em></h1>

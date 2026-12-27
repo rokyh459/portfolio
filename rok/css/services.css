@@ -1,8 +1,4 @@
 /* Service catalogue */
-.services .inner{padding-top:150px}
-.catalog-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:46px}
-.catalog-heading small{width:100%}
-.catalog-heading h1{font-size:clamp(54px,5.7vw,90px);margin:0}
 .catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .offering,.phase{
   --wash:color-mix(in srgb,var(--glow) 15%,transparent);
@@ -61,9 +57,6 @@
   .phase-list button{gap:12px}
 }
 @media(max-width:760px){
-  .services .inner{padding-top:116px}
-  .catalog-heading{gap:12px;margin-bottom:30px}
-  .catalog-heading h1{font-size:clamp(43px,8.85vw,64px);width:100%}
   .catalog{grid-template-columns:1fr}
   .offering{padding:24px}
   .catalog .offering h2{font-size:clamp(22px,5vw,28px)}

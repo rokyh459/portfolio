@@ -84,7 +84,7 @@ body .question:not(.answers .question,.tour .question){background:color-mix(in s
 body .question:first-of-type{border-radius:16px 16px 0 0}
 body .question:last-of-type{border-radius:0 0 16px 16px}
 body .answers .question{border-radius:16px}
-body .gallery-title h1,body .catalog-heading h1,.inner>h1{font-weight:550}
+body .gallery-title h1,.inner>h1{font-weight:550}
 
 
 /* Shared product gallery */
