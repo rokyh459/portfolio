@@ -23,28 +23,63 @@
   }
 
   let switching = false;
+  // Changing mode always opens the home page from the top, like a first visit.
   async function choose() {
     if (switching) return;
     dismissInvite();
     switching = true;
     const dev = !root.classList.contains('dev');
+    const remember = () => save('byteStyle', dev ? 'dev' : 'lake', 'localStorage');
+    if (!document.body.classList.contains('index')) {
+      remember();
+      return openHome();
+    }
     const update = () => {
       style(dev);
-      save('byteStyle', dev ? 'dev' : 'lake', 'localStorage');
+      remember();
+      document.activeElement?.blur();
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      scrollTo({top:0, behavior:'instant'});
     };
     try {
       if (reduced.matches) return update();
       if (document.startViewTransition) {
         await document.startViewTransition(update).finished;
       } else if (document.body.animate) {
-        await document.body.animate([{opacity:1},{opacity:.15}], {duration:170, easing:'ease-in'}).finished;
+        await document.body.animate([{opacity:1},{opacity:0}], {duration:320, easing:'ease-in'}).finished;
         update();
-        await document.body.animate([{opacity:.15},{opacity:1}], {duration:290, easing:'ease-out'}).finished;
+        await document.body.animate([{opacity:0},{opacity:1}], {duration:600, easing:'ease-out'}).finished;
       } else update();
     } finally {
       switching = false;
     }
   }
+
+  async function openHome() {
+    if (!reduced.matches) {
+      // The head script on the home page reads this to finish the fade.
+      save('modeArrive', 'yes');
+      if ('CSSViewTransitionRule' in window) {
+        const rule = document.createElement('style');
+        rule.className = 'mode-fade';
+        rule.textContent = '@view-transition{navigation:auto}';
+        document.head.append(rule);
+      } else if (document.body.animate) {
+        await document.body.animate([{opacity:1},{opacity:0}], {duration:320, easing:'ease-in', fill:'forwards'}).finished;
+      }
+    }
+    location.href = new URL('./', document.baseURI);
+  }
+  // Only the mode change itself fades between pages, not the navigation after it.
+  const endFade = () => document.querySelectorAll('style.mode-fade').forEach(rule => rule.remove());
+  window.addEventListener('pageshow', event => {
+    setTimeout(endFade, 1500);
+    if (!event.persisted) return;
+    endFade();
+    // Going back restores this page as it was left, partway through the switch.
+    switching = false;
+    for (const animation of document.body.getAnimations?.() ?? []) animation.cancel();
+  });
   switcher.onclick = mode.onclick = choose;
   invite.querySelector('.hide-byte').onclick = invite.querySelector('.keep-mode').onclick = dismissInvite;
   window.addEventListener('storage', e => {

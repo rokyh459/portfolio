@@ -31,10 +31,17 @@
     timer = setTimeout(refresh, Math.min(60000, end - now));
   }
 
+  function toggleTheme() {
+    const root = document.documentElement;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return refresh(true);
+    root.dataset.fade = 'theme';
+    document.startViewTransition(() => refresh(true)).finished.finally(() => delete root.dataset.fade);
+  }
+
   document.addEventListener('portfolio-mode', () => refresh());
   refresh();
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelector('#theme')?.addEventListener('click', () => refresh(true));
+    document.querySelector('#theme')?.addEventListener('click', toggleTheme);
     refresh();
   });
   document.addEventListener('visibilitychange', () => {

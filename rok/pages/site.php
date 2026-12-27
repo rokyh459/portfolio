@@ -97,7 +97,7 @@ $description = isset($item)
 <?php require __DIR__.'/seo.php' ?>
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/icons/favicon.svg?v=3">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@300;500&display=swap">
 <link rel="stylesheet" href="<?=asset('css/studio.css')?>">
 <link rel="stylesheet" href="<?=asset('css/depth.css')?>">
 <link rel="stylesheet" href="<?=asset('css/showcase.css')?>">
@@ -119,7 +119,20 @@ $description = isset($item)
 <script defer src="<?=asset('js/technology.js')?>"></script>
 <?php endif ?>
 <link rel="stylesheet" href="<?=asset('css/byte.css')?>">
-<script>try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}</script>
+<script>
+try{document.documentElement.classList.toggle('dev',localStorage.byteStyle==='dev')}catch{}
+// Finish the fade when a mode change on another page brought the visitor here.
+try{
+    if (sessionStorage.modeArrive) {
+        sessionStorage.removeItem('modeArrive');
+        if ('CSSViewTransitionRule' in window) document.head.insertAdjacentHTML('beforeend','<style class="mode-fade">@view-transition{navigation:auto}</style>');
+        else document.documentElement.classList.add('mode-arrive');
+    }
+}catch{}
+</script>
+<?php if ($page === 'index'): ?>
+<script defer src="<?=asset('js/dust.js')?>"></script>
+<?php endif ?>
 <script defer src="<?=asset('js/byte.js')?>"></script>
 <script defer src="<?=asset('js/faq.js')?>"></script>
 <script defer src="<?=asset('js/profile.js')?>"></script>
@@ -150,5 +163,6 @@ $description = isset($item)
 <?php endif ?>
 </main>
 <?php require __DIR__.'/footer.php' ?>
+<?php require __DIR__.'/dock.php' ?>
 <?php require __DIR__.'/byte.php' ?>
 </body></html>
