@@ -4,7 +4,8 @@ $config = [
     'chatbot_enabled' => true, // false disables the chat widget and API
     // OpenRouter chat. Keep real keys out of Git.
     'openrouter_api_key' => '',
-    'openrouter_model' => 'openrouter/free',
+    // Tried in order (three at most) when one is busy.
+    'openrouter_model' => ['prime-intellect/intellect-4:free', 'z-ai/glm-5.3:free', 'google/gemma-4-31b-it:free'],
     'name' => 'RokByte',
     'address' => 'Dhaka, Bangladesh',
     'subject' => 'RokByte project inquiry',
@@ -27,7 +28,7 @@ $config = [
         'GitHub' => 'https://github.com/rokyh459',
         'LinkedIn' => 'https://www.linkedin.com/in/roky-hossain47',
         'Telegram' => 'https://t.me/mdrokeyhossian',
-        'WhatsApp' => '',
+        'WhatsApp' => 'https://wa.me/8801776785556', // Byte sends direct and detailed queries here
     ],
     // Add only approved client quotes here, as ['quote' => '...', 'author' => '...'].
     'testimonials' => [],

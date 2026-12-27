@@ -25,15 +25,15 @@
         <a class="pro-available" href="start-project"><i></i> Available for new projects</a>
         <a class="pro-proof" href="technologies">
             <span class="pro-stack" aria-hidden="true">
-                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#ff2d20"/><path d="M14 11v17h13" fill="none" stroke="#fff" stroke-width="4"/></svg>
-                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#6875b5"/><path d="m16 13-7 7 7 7m8-14 7 7-7 7" fill="none" stroke="#fff" stroke-width="3.4"/></svg>
-                <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#111"/><path d="M14 28V12l13 17M27 12v11" fill="none" stroke="#fff" stroke-width="3"/></svg>
+                <?php foreach (require __DIR__.'/tech-logos.php' as $name => [$circle, $color, $path]): ?>
+                <svg viewBox="0 0 40 40"><title><?=e($name)?></title><circle cx="20" cy="20" r="20" fill="<?=$circle?>"/><path transform="translate(9.2 9.2) scale(.9)" fill="<?=$color?>" d="<?=$path?>"/></svg>
+                <?php endforeach ?>
             </span>
-            <span><b>Laravel, PHP &amp; Next.js</b>Streaming, online learning and<br> customer support products.</span>
+            <span><b>Laravel, PHP, Rust, Node.js, Next.js, React, Vue</b>and whatever else your project needs.</span>
         </a>
         <a class="pro-scroll" href="#selected">Scroll</a>
         <div class="pro-story">
-            <p>I build Laravel web apps and AI integrations for businesses, from the first idea to launch and support. Based in Dhaka, Bangladesh.</p>
+            <p>I build any kind of website or web app, from business sites and online stores to SaaS platforms and AI tools. I work with clients anywhere in the world.</p>
             <a class="pro-start" href="start-project"><?php icon('arrow-right') ?> Start a project</a>
         </div>
         <span class="pro-date">Portfolio ’22 — ’<?=date('y')?></span>

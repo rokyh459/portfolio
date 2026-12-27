@@ -29,6 +29,11 @@
     "#d7dcff",
     "Server-rendered React pages"
   ],
+  "Vue": [
+    "component",
+    "#5fd6a4",
+    "Interactive app interfaces"
+  ],
   "Tailwind CSS": [
     "wind",
     "#43ddd1",

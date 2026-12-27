@@ -3,9 +3,18 @@ ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Robots-Tag: noindex');
-function respond(string $text, string $source = 'guide', int $status = 200): never {
+function respond(string $text, string $source = 'guide', int $status = 200, bool $whatsapp = false): never {
+    global $config, $questions;
     http_response_code($status);
-    echo json_encode(['reply'=>$text,'source'=>$source], JSON_INVALID_UTF8_SUBSTITUTE);
+    $reply = ['reply'=>$text,'source'=>$source];
+    $link = $config['profiles']['WhatsApp'] ?? '';
+    if ($whatsapp && $link !== '') {
+        // The visitor reviews and sends this message; nothing is sent from here.
+        $asked = array_slice(array_filter($questions ?? [], fn($q) => !byteWantsRoky($q)), -3);
+        $note = $asked ? "I was asking about:\n".implode("\n", array_map(fn($q) => '- '.mb_substr($q, 0, 300), $asked)) : 'I’d like to talk to you about a project.';
+        $reply['whatsapp'] = $link.'?text='.rawurlencode("Hi Roky, I was chatting with Byte on your website.\n\n".$note);
+    }
+    echo json_encode($reply, JSON_INVALID_UTF8_SUBSTITUTE);
     exit;
 }
 $config = require __DIR__.'/config.php';
@@ -28,24 +37,23 @@ $_SESSION['byte_times'] = [...$recent, $now];
 $history = ($_SESSION['byte_last'] ?? 0) > $now-900 ? ($_SESSION['byte_chat'] ?? []) : [];
 session_write_close();
 
-require_once __DIR__.'/pages/content.php';
-$projects = portfolioContent('projects');
-$faq = portfolioContent('questions');
-$services = array_column(portfolioContent('content')['services'], 1);
-$work = array_column($projects, 'description', 'title');
-$bio = 'RokByte is the personal portfolio of Roky Hossain, a full stack developer in Dhaka, Bangladesh. He works with Laravel, PHP, Next.js, TypeScript, Node.js, Rust and MySQL.';
+require_once __DIR__.'/pages/byte-guide.php';
+$user = ['role'=>'user','content'=>$text];
+$questions = [...array_column(array_filter($history, fn($turn) => $turn['role'] === 'user'), 'content'), $text];
+function answer(string $reply, string $source, bool $whatsapp): never {
+    global $history, $user;
+    session_start();
+    $_SESSION['byte_chat'] = array_slice([...$history, $user, ['role'=>'assistant','content'=>$reply]], -12);
+    $_SESSION['byte_last'] = time();
+    session_write_close();
+    respond($reply, $source, 200, $whatsapp);
+}
+if (byteWantsRoky($text)) answer(byteHandover($text), 'guide', true);
+
 $key = trim($config['openrouter_api_key']);
 if ($key !== '' && function_exists('curl_init')) {
-    $portfolio = [];
-    foreach ($projects as $project) {
-        $portfolio[$project['title']] = array_intersect_key($project, array_flip([
-            'description','technologies','role','features','audience'
-        ]));
-    }
-    $facts = json_encode(compact('bio','services','portfolio','faq'), JSON_UNESCAPED_UNICODE);
-    $system = "You are Byte, Roky Hossain’s portfolio assistant. Reply in the visitor’s language, including Bangla or Banglish. Use only the following public facts about Roky, his projects, services and hiring. Keep replies under 70 words, plain text. Ask one relevant follow-up when helpful. Refer visitors to Request a quote for estimates. Never invent prices, commitments or links, solicit secrets or claim to have sent anything. Redirect unrelated requests to the portfolio. Facts: ".$facts;
-    $user = ['role'=>'user','content'=>$text];
     $started = microtime(true);
+    $models = array_slice((array)$config['openrouter_model'], 0, 3);
     $ch = curl_init('https://openrouter.ai/api/v1/chat/completions');
     // Wamp's OpenSSL build may have no configured CA bundle.
     if (PHP_OS_FAMILY === 'Windows' && defined('CURLSSLOPT_NATIVE_CA') && !ini_get('curl.cainfo')) {
@@ -53,42 +61,40 @@ if ($key !== '' && function_exists('curl_init')) {
     }
     curl_setopt_array($ch, [
         CURLOPT_POST=>true, CURLOPT_RETURNTRANSFER=>true,
-        CURLOPT_CONNECTTIMEOUT=>6, CURLOPT_TIMEOUT=>35,
+        CURLOPT_CONNECTTIMEOUT=>6,
         CURLOPT_HTTPHEADER=>['Content-Type: application/json','Authorization: Bearer '.$key],
-        CURLOPT_POSTFIELDS=>json_encode([
-            'model'=>$config['openrouter_model'], 'max_tokens'=>2000, 'reasoning'=>['effort'=>'low'],
-            'messages'=>[['role'=>'system','content'=>$system], ...$history, $user]
-        ])
     ]);
-    $response = curl_exec($ch);
-    // Free models sometimes return an empty message. Retry once within the same 35-second limit.
-    $left = 35 - (int)ceil(microtime(true) - $started);
-    if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200 && $left >= 5
-        && trim((string)(json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? '')) === '') {
-        curl_setopt($ch, CURLOPT_TIMEOUT, $left);
+    // Shared free models are often busy for a second or return an empty message.
+    // Try up to four times, within 14 seconds altogether.
+    for ($try = 1; $try <= 4; $try++) {
+        $left = 14 - (int)ceil(microtime(true) - $started);
+        if ($left < 4) break;
+        // The free router can pick models with poor Bangla, so it is a last resort for English only.
+        if ($try === 4) {
+            if (byteLanguage($text) !== 0) break;
+            $models = ['openrouter/free'];
+        }
+        curl_setopt_array($ch, [CURLOPT_TIMEOUT=>$left, CURLOPT_POSTFIELDS=>json_encode([
+            'models'=>$models, 'max_tokens'=>2000, 'reasoning'=>['effort'=>'low'],
+            'messages'=>[['role'=>'system','content'=>bytePrompt()], ...$history, $user]
+        ])]);
         $response = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $filled = trim((string)(json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? '')) !== '';
+        if (($status === 200 && $filled) || !in_array($status, [200, 429, 502, 503], true)) break;
+        if ($status !== 200 && $try < 3) usleep(1300000);
     }
     $output = json_decode($response ?: '', true)['choices'][0]['message']['content'] ?? null;
     if (curl_getinfo($ch, CURLINFO_RESPONSE_CODE) === 200 && is_string($output) && trim($output) !== '') {
-        session_start();
-        $_SESSION['byte_chat'] = array_slice([...$history,$user,['role'=>'assistant','content'=>trim($output)]], -6);
-        $_SESSION['byte_last'] = time();
-        session_write_close();
-        respond(trim($output), 'ai');
+        $offer = preg_match('/\[\s*WHATSAPP\s*\]|whats\s?app|হোয়াটস/iu', $output) === 1;
+        // Remove the hand-over token and any markdown the model adds anyway.
+        $output = trim(preg_replace(['/\[\s*WHATSAPP\s*\]/i','/\*\*|__|^#+\s*/m'], '', $output));
+        if ($output !== '') answer($output, 'ai', $offer);
     }
     error_log(sprintf('Byte: OpenRouter returned no reply (HTTP %d, cURL %d).',
         curl_getinfo($ch, CURLINFO_RESPONSE_CODE), curl_errno($ch)));
 }
 
-// Keep useful portfolio answers available without a key or during provider outages.
-foreach ($work as $title=>$description) {
-    if (stripos($text,$title)!==false) respond("$title — $description");
-}
-if (preg_match('/দাম|খরচ|বাজেট|কত টাকা/u',$text)) respond('খরচ ফিচার ও কাজের পরিধির ওপর নির্ভর করে। Request a quote থেকে বাজেট ও প্রয়োজনীয় ফিচার জানাতে পারেন। কী তৈরি করতে চান?');
-if (preg_match('/price|pricing|cost|budget|how much|koto|dam\b|khoroch/i',$text)) respond($faq[2][1]);
-if (preg_match('/timeline|time|how long|deadline/i',$text)) respond($faq[3][1]);
-if (preg_match('/support|maintenance/i',$text)) respond($faq[7][1]);
-if (preg_match('/contact|hire|email|যোগাযোগ/iu',$text)) respond('Use Request a quote to share a brief with Roky, or visit Contact to send him a message.');
-if (preg_match('/portfolio|project|work|প্রজেক্ট|কাজ/iu',$text)) respond(implode(', ',array_keys($work)).'. Which project would you like to learn about?');
-if (preg_match('/service|build|develop|সেবা|সার্ভিস/iu',$text)) respond(implode(', ', $services).'. Which service interests you?');
-respond($bio.' Would you like to see projects, services or pricing?');
+// Keep useful answers available without a key or while the AI service is busy.
+[$reply, $offer] = byteFallback($text);
+answer($reply, 'guide', $offer);

@@ -26,7 +26,7 @@
   // Changing mode always opens the home page from the top, like a first visit.
   async function choose() {
     if (switching) return;
-    dismissInvite();
+    answerInvite();
     switching = true;
     const dev = !root.classList.contains('dev');
     const remember = () => save('byteStyle', dev ? 'dev' : 'lake', 'localStorage');
@@ -81,63 +81,71 @@
     for (const animation of document.body.getAnimations?.() ?? []) animation.cancel();
   });
   switcher.onclick = mode.onclick = choose;
-  invite.querySelector('.hide-byte').onclick = invite.querySelector('.keep-mode').onclick = dismissInvite;
+  invite.querySelector('.hide-byte').onclick = invite.querySelector('.keep-mode').onclick = answerInvite;
   window.addEventListener('storage', e => {
     if (e.key === 'byteStyle') style(e.newValue === 'dev');
   });
 
-  // A cache-bypassing reload starts a fresh invitation in this browser.
+  // Ask about the mode after 30 seconds, then wait 30 seconds longer after every answer: 60, 90, 120…
+  // The countdown follows the visitor between pages. A new visit or a hard reload starts it again.
   const navigation = performance.getEntriesByType('navigation')[0];
   const hardReload = navigation?.type === 'reload' && invite.hasAttribute('data-bypass-cache');
-  const inviteDelay = 30000;
-  let inviteTimer, nextInvite;
-  let invited = false;
+  const inviteStep = 30000;
+  let inviteTimer, nextInvite = null, answers = 0;
+  const inviteDelay = () => inviteStep * (answers + 1);
   if (hardReload) {
-    save('modeInviteSeen', 'no', 'localStorage');
-    save('inviteRemaining', inviteDelay);
+    save('inviteAnswers', 0);
+    save('inviteRemaining', inviteStep);
   }
-  function dismissInvite() {
+  function waitForInvite() {
     invite.hidden = true;
+    clearTimeout(inviteTimer);
+    nextInvite = null;
+    save('inviteRemaining', inviteDelay());
+    startInvite();
+  }
+  // Choosing a mode anywhere, keeping the current one or closing the card all count as an answer.
+  function answerInvite() {
+    save('inviteAnswers', ++answers);
+    waitForInvite();
   }
   function startInvite() {
-    if (document.hidden || nextInvite != null || invited || read('modeInviteSeen','localStorage') === 'yes') return;
-    const delay = Number(read('inviteRemaining')) || inviteDelay;
+    if (document.hidden || nextInvite != null || !invite.hidden) return;
+    const delay = Number(read('inviteRemaining')) || inviteDelay();
     nextInvite = performance.now() + delay;
     inviteTimer = setTimeout(showInvite, delay);
   }
   function showInvite() {
-    if (document.hidden || read('modeInviteSeen','localStorage') === 'yes') return;
+    if (document.hidden) return;
     if ((panel && !panel.hidden) || document.querySelector('dialog[open],nav.open') ||
         document.activeElement?.closest('form')) {
       inviteTimer = setTimeout(showInvite, 1000);
       return;
     }
     nextInvite = null;
-    invited = true;
-    save('modeInviteSeen', 'yes', 'localStorage');
-    save('inviteRemaining', inviteDelay);
+    // Leaving without an answer brings the question back shortly on the next page.
+    save('inviteRemaining', 1500);
     invite.hidden = false;
   }
 
   function pause() {
-    if (nextInvite != null) {
-      save('inviteRemaining', Math.max(1, nextInvite - performance.now()));
-      nextInvite = null;
-      clearTimeout(inviteTimer);
-      dismissInvite();
-    }
+    if (nextInvite == null) return;
+    save('inviteRemaining', Math.max(1500, nextInvite - performance.now()));
+    nextInvite = null;
+    clearTimeout(inviteTimer);
   }
 
   function restore() {
     const preference = read('byteStyle','localStorage');
     style(preference ? preference === 'dev' : root.classList.contains('dev'));
+    answers = Number(read('inviteAnswers')) || answers;
     startInvite();
   }
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') dismissInvite();
+    if (e.key === 'Escape' && !invite.hidden) answerInvite();
   });
   document.addEventListener('visibilitychange', () => document.hidden ? pause() : startInvite());
-  window.addEventListener('pagehide', () => { pause(); dismissInvite(); });
+  window.addEventListener('pagehide', () => { pause(); invite.hidden = true; });
   window.addEventListener('pageshow', restore);
   restore();
 
@@ -159,7 +167,7 @@
       }
     }
     function openChat(open) {
-      if (open) dismissInvite();
+      if (open && !invite.hidden) waitForInvite();
       greet();
       bot.hidden = false;
       panel.hidden = !open;
@@ -179,6 +187,13 @@
       if (e.key === 'Escape' && !bot.hidden && !panel.hidden && !document.querySelector('dialog[open]')) openChat(false);
     });
 
+    const offer = bot.querySelector('#byte-whatsapp');
+    function offerWhatsApp(node, link) {
+      if (!link || !/^https:\/\/wa\.me\//.test(link)) return;
+      const button = offer.content.firstElementChild.cloneNode(true);
+      button.href = link;
+      node.append(button);
+    }
     function bubble(text, type) {
       const node = document.createElement('div');
       node.className = type;
@@ -188,11 +203,20 @@
       log.scrollTop = log.scrollHeight;
       return node;
     }
+    // Keep the conversation on screen while the visitor moves between pages.
+    let turns = [];
+    try { turns = JSON.parse(read('byteLog')) || []; } catch {}
+    for (const [text, type, link] of turns) offerWhatsApp(bubble(text, type), link);
+    function remember(...turn) {
+      turns = [...turns, turn].slice(-24);
+      save('byteLog', JSON.stringify(turns));
+    }
     async function ask(message) {
       if (!message || form.matches('[aria-busy=true]')) return;
       form.setAttribute('aria-busy','true');
       for (const button of [...suggestions,form.querySelector('button')]) button.disabled = true;
       bubble(message, 'visitor');
+      remember(message, 'visitor');
       const pending = bubble('Byte is typing…', 'pending');
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 40000);
@@ -206,9 +230,11 @@
         if (typeof data.reply !== 'string') throw new Error();
         pending.textContent = data.reply;
         pending.className = data.source === 'ai' ? 'ai-reply' : data.source === 'guide' ? 'guide' : 'reply';
+        offerWhatsApp(pending, data.whatsapp);
+        remember(data.reply, pending.className, data.whatsapp);
       } catch {
         pending.className = 'reply';
-        pending.textContent = 'I couldn’t connect. Please try again or use Request a quote.';
+        pending.textContent = 'I couldn’t connect. Please try again, or use the WhatsApp link below.';
       } finally {
         clearTimeout(timeout);
         log.scrollTop = log.scrollHeight;
