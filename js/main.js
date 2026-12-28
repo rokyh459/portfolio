@@ -41,10 +41,6 @@ const spy = new IntersectionObserver(
 links.forEach((_, id) => spy.observe(document.getElementById(id)));
 
 $("#year").textContent = new Date().getFullYear();
-const dhaka = new Intl.DateTimeFormat("en", { timeZone: "Asia/Dhaka", hour: "numeric", minute: "2-digit" });
-const showTime = () => ($("#dhaka-time").textContent = dhaka.format(new Date()));
-showTime();
-setInterval(showTime, 15000);
 
 /* Projects orbit Roky. The one in front lights the page in its own colour. */
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
