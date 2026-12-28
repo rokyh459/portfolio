@@ -25,7 +25,7 @@ portfolio/
 ├── cv/
 │   └── Roky-Hossain-CV.pdf
 └── img/
-    ├── screens/          (captures of the public product demos)
+    ├── screens/          (captures of the products)
     ├── roky.webp
     ├── roky-portrait.webp
     ├── flixoo.webp
@@ -33,7 +33,9 @@ portfolio/
     ├── lms.webp
     ├── crm.webp
     ├── neoflex3.webp
-    └── helpdx.webp
+    ├── helpdx.webp
+    ├── devflow.webp
+    └── zealous-law.webp
 ```
 
 ## Run locally

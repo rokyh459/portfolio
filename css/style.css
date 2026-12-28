@@ -100,7 +100,7 @@ h3 { font-size: 1.625rem; line-height: 1.2; letter-spacing: -.02em; }
 .section-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 52px; }
 .section-top h2 { max-width: 13em; }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.stack > li { position: sticky; top: calc(98px + var(--i) * 12px); }
+.stack > li { position: sticky; top: calc(98px + var(--i) * 8px); }
 .panel { position: relative; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 14fr); gap: 56px; align-items: center; min-height: min(620px, 80svh); padding: 44px 0 44px 56px; border-radius: 40px; overflow: hidden;
   background: radial-gradient(75% 110% at 100% 40%, color-mix(in oklab, var(--c) var(--glow), var(--bg)), transparent), color-mix(in oklab, var(--c) var(--wash), var(--bg)); box-shadow: 0 -14px 44px -18px rgb(0 0 0 / .6), inset 0 0 0 1px color-mix(in oklab, var(--c) 22%, var(--bg)); }
 [data-theme="light"] .panel { box-shadow: 0 -10px 36px -24px rgb(30 15 50 / .35), inset 0 0 0 1px color-mix(in oklab, var(--c) 22%, var(--bg)); }
