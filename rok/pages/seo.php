@@ -2,14 +2,14 @@
 if (!defined('PORTFOLIO_ROOT')) exit;
 
 $titles = [
-    'index' => 'Roky Hossain | Full Stack Laravel Developer | RokByte',
-    'projects' => 'Laravel Projects & Case Studies | Roky Hossain',
-    'services' => 'Laravel & Web Development Services | Roky Hossain',
-    'technologies' => 'My Tech Stack: Laravel, PHP & Next.js | Roky Hossain',
-    'about' => 'About Roky Hossain | Full Stack Developer in Dhaka',
-    'faq' => 'Web Development FAQ: Pricing, Timelines & Support | RokByte',
-    'contact' => 'Contact Roky Hossain | Web Developer in Dhaka',
-    'start-project' => 'Request a Web Development Quote | Roky Hossain',
+    'index' => 'Roky Hossain | Full Stack Developer & Software Engineer | RokByte',
+    'projects' => 'Projects & Case Studies | Web Apps, Software & Extensions | RokByte',
+    'services' => 'Full Stack Development Services | Websites, Apps & Custom Software',
+    'technologies' => 'Technologies & Tools I Work With | Roky Hossain',
+    'about' => 'About Roky Hossain | Full Stack Developer & Software Engineer',
+    'faq' => 'Web & Software Development FAQ | Pricing, Process & Support | RokByte',
+    'contact' => 'Contact Roky Hossain | Start Your Web or Software Project',
+    'start-project' => 'Start Your Project | Get a Custom Software Development Quote',
 ];
 $pageTitle = isset($item)
     ? $item['title'].' — '.($item['type'] ?? $item['category']).' | Roky Hossain'

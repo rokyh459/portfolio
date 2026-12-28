@@ -75,14 +75,14 @@ function cards($items, $home=false) {
     foreach ($items as $p) require __DIR__.'/project-card.php';
 }
 $descriptions = [
-    'index' => 'Explore Roky Hossain’s Laravel and PHP projects, from streaming platforms to learning management systems. Hire a full stack developer in Dhaka, Bangladesh.',
-    'projects' => 'Laravel projects by Roky Hossain, including streaming, online learning, CRM and help desk products, with demos and walkthroughs.',
-    'services' => 'Full stack services from Roky Hossain: custom web apps, SaaS platforms, e-commerce, APIs, databases, dashboards and maintenance.',
-    'technologies' => 'The frontend, backend, database and DevOps tools Roky Hossain works with, including Laravel, PHP, Next.js, TypeScript, Rust and MySQL.',
-    'about' => 'About Roky Hossain, a Laravel and full stack developer in Dhaka, Bangladesh: work experience, technical focus and education.',
-    'faq' => 'Answers about project types, pricing, timelines, remote work, handover and support when working with Roky Hossain.',
-    'contact' => 'Contact Roky Hossain, a full stack developer in Dhaka, Bangladesh, about your web project. Available worldwide.',
-    'start-project' => 'Request a quote from Roky Hossain. Share your project type, budget, timeline and requirements.',
+    'index' => 'Roky Hossain is a full stack developer building websites, web applications, mobile apps, browser extensions, custom software, AI integrations, and digital solutions for businesses and clients worldwide.',
+    'projects' => 'Explore projects and case studies by Roky Hossain, featuring custom websites, web applications, business software, browser extensions, APIs, and innovative digital solutions.',
+    'services' => 'Get end-to-end development services, including custom website development, web applications, mobile apps, browser extensions, custom software, API development, AI integration, and business automation.',
+    'technologies' => 'Explore the technologies and tools used by Roky Hossain to build modern digital products, including Laravel, PHP, Rust, JavaScript, TypeScript, React, Next.js, databases, and AI technologies.',
+    'about' => 'Meet Roky Hossain, a full stack developer passionate about building modern websites, scalable applications, custom software, browser extensions, and technology-driven solutions for clients worldwide.',
+    'faq' => 'Find answers to common questions about custom website development, software applications, project pricing, development timelines, technologies, maintenance, and ongoing support.',
+    'contact' => 'Get in touch with Roky Hossain to discuss your next website, web application, mobile app, browser extension, custom software, or AI-powered development project.',
+    'start-project' => 'Have an idea or business challenge? Start your project with Roky Hossain and get custom development solutions for websites, applications, browser extensions, and software.',
 ];
 $description = isset($item)
     ? $item['title'].' — '.$item['description'].' See the features and Roky Hossain’s role.'
